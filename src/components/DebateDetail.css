@@ -977,6 +977,229 @@ html.light .debate-detail__nav-link-label {
 }
 
 /* ═══════════════════════════════════════
+   MICRO-INTERACTIONS — Cool enhancements
+   ═══════════════════════════════════════ */
+
+/* ── Chapter number shimmer glow ── */
+.debate-detail__chapter-value.revealed {
+  text-shadow:
+    0 0 20px rgba(181, 138, 80, 0.15),
+    0 0 40px rgba(181, 138, 80, 0.08),
+    0 0 60px rgba(181, 138, 80, 0.04);
+  animation: chapterNumberShimmer 3s ease-in-out infinite alternate;
+}
+
+@keyframes chapterNumberShimmer {
+  0% {
+    text-shadow:
+      0 0 20px rgba(181, 138, 80, 0.1),
+      0 0 40px rgba(181, 138, 80, 0.05);
+  }
+  100% {
+    text-shadow:
+      0 0 30px rgba(181, 138, 80, 0.25),
+      0 0 60px rgba(181, 138, 80, 0.12),
+      0 0 80px rgba(181, 138, 80, 0.06);
+  }
+}
+
+/* ── Participant hover glassmorphism ── */
+.debate-detail__participant--hover {
+  position: relative;
+  border-radius: 4px;
+  transition: transform 0.5s var(--ease-out-expo),
+              box-shadow 0.5s var(--ease-out-expo);
+}
+
+.debate-detail__participant--hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: linear-gradient(
+    135deg,
+    rgba(181, 138, 80, 0.1),
+    rgba(181, 138, 80, 0.05),
+    rgba(181, 138, 80, 0.1)
+  ) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.debate-detail__participant--hover:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow:
+    0 20px 60px rgba(42, 31, 26, 0.1),
+    0 8px 20px rgba(42, 31, 26, 0.06);
+}
+
+.debate-detail__participant--hover:hover::before {
+  opacity: 1;
+}
+
+/* ── VS separator breathing pulse ── */
+@keyframes vsBreath {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.08);
+  }
+}
+
+.debate-detail__vs-separator.animate-fade {
+  animation: vsBreath 3s ease-in-out infinite;
+}
+
+/* ── Divider line draw-in animation ── */
+.debate-detail__divider--animate .debate-detail__divider-line {
+  opacity: 0;
+  animation: dividerLineDraw 0.8s var(--ease-out) both;
+}
+
+.debate-detail__divider--animate .debate-detail__divider-line:first-child {
+  animation-delay: 0.1s;
+}
+
+.debate-detail__divider--animate .debate-detail__divider-diamond {
+  opacity: 0;
+  transform: rotate(45deg) scale(0);
+  animation: dividerDiamondPop 0.6s var(--ease-out-expo) 0.2s both;
+}
+
+@keyframes dividerLineDraw {
+  from {
+    opacity: 0;
+    width: 0;
+  }
+  to {
+    opacity: 1;
+    width: 100%;
+  }
+}
+
+@keyframes dividerDiamondPop {
+  from {
+    opacity: 0;
+    transform: rotate(45deg) scale(0) rotate(-45deg);
+  }
+  to {
+    opacity: 0.5;
+    transform: rotate(45deg) scale(1) rotate(0deg);
+  }
+}
+
+/* ── Winner name gold shimmer sweep ── */
+[data-winner] {
+  background: linear-gradient(
+    110deg,
+    var(--color-ivory) 0%,
+    var(--color-ivory) 40%,
+    rgba(181, 138, 80, 0.8) 50%,
+    var(--color-ivory) 60%,
+    var(--color-ivory) 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.debate-detail__verdict-winner.revealed [data-winner] {
+  animation: winnerShimmer 2.5s var(--ease-out) both;
+}
+
+@keyframes winnerShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* ── Group photo parallax zoom on hover ── */
+.debate-detail__photo-slot--hover {
+  overflow: hidden;
+}
+
+.debate-detail__group-photo-image {
+  transition: transform 0.8s var(--ease-out-expo);
+}
+
+.debate-detail__photo-slot--hover:hover .debate-detail__group-photo-image {
+  transform: scale(1.03);
+}
+
+/* ── Nav link arrow slide ── */
+.debate-detail__nav-link--hover .debate-detail__nav-link-direction {
+  transition: transform 0.4s var(--ease-out);
+}
+
+.debate-detail__nav-link--hover:hover .debate-detail__nav-link-direction {
+  transform: translateX(-4px);
+}
+
+.debate-detail__nav-link--next.debate-detail__nav-link--hover:hover .debate-detail__nav-link-direction {
+  transform: translateX(4px);
+}
+
+.debate-detail__nav-link--hover .debate-detail__nav-link-label {
+  transition: transform 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
+}
+
+.debate-detail__nav-link--hover:hover .debate-detail__nav-link-label {
+  transform: translateX(4px);
+}
+
+/* ── Staggered participant reveal delays ── */
+.debate-detail__participant--hover .debate-detail__participant-label {
+  transition: opacity var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+
+.debate-detail__participant--hover .debate-detail__participant-name {
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.debate-detail__participant--hover:hover .debate-detail__participant-name {
+  color: var(--color-burgundy);
+}
+
+/* ── Verdict rule line draw animation ── */
+.debate-detail__verdict-label.revealed .debate-detail__verdict-rule {
+  opacity: 0;
+  animation: ruleLineDraw 0.6s var(--ease-out) both;
+}
+
+.debate-detail__verdict-label.revealed .debate-detail__verdict-rule:first-child {
+  animation-delay: 0.1s;
+}
+
+.debate-detail__verdict-label.revealed .debate-detail__verdict-rule:last-child {
+  animation-delay: 0.3s;
+}
+
+@keyframes ruleLineDraw {
+  from {
+    opacity: 0;
+    width: 0;
+  }
+  to {
+    opacity: 0.35;
+    width: 48px;
+  }
+}
+
+/* ═══════════════════════════════════════
    Reduced motion
    ═══════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
@@ -1019,5 +1242,44 @@ html.light .debate-detail__nav-link-label {
   .debate-detail__chapter-value {
     opacity: 0.08;
     animation: none;
+  }
+
+  .debate-detail__participant--hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .debate-detail__participant--hover:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .debate-detail__photo-slot--hover:hover .debate-detail__group-photo-image {
+    transform: none !important;
+  }
+
+  .debate-detail__nav-link--hover:hover .debate-detail__nav-link-direction,
+  .debate-detail__nav-link--hover:hover .debate-detail__nav-link-label {
+    transform: none !important;
+  }
+
+  .debate-detail__vs-separator.animate-fade {
+    animation: none !important;
+  }
+
+  .debate-detail__divider--animate .debate-detail__divider-line,
+  .debate-detail__divider--animate .debate-detail__divider-diamond {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .debate-detail__verdict-label.revealed .debate-detail__verdict-rule {
+    animation: none !important;
+    opacity: 0.35;
+  }
+
+  [data-winner] {
+    background: none !important;
+    -webkit-text-fill-color: var(--color-ivory) !important;
   }
 }

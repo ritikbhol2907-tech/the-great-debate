@@ -13,7 +13,16 @@ html:not(.touch-device) [role="button"],
 html:not(.touch-device) input,
 html:not(.touch-device) textarea,
 html:not(.touch-device) .results-card,
-html:not(.touch-device) .navbar__link {
+html:not(.touch-device) .navbar__link,
+html:not(.touch-device) .debate-detail__back,
+html:not(.touch-device) .debate-detail__nav-link,
+html:not(.touch-device) .debate-detail__participant,
+html:not(.touch-device) .theme-toggle,
+html:not(.touch-device) .debate-detail__photo-image,
+html:not(.touch-device) .debate-detail__portrait-image,
+html:not(.touch-device) .debate-detail__chapter,
+html:not(.touch-device) .debate-detail__participants-grid,
+html:not(.touch-device) .debate-detail__verdict-winner {
   cursor: none;
 }
 
@@ -30,8 +39,13 @@ html:not(.touch-device) .navbar__link {
   z-index: 99999;
   transform: translate(-50%, -50%);
   transition: background-color 0.2s ease,
-              box-shadow 0.2s ease;
-  mix-blend-mode: difference;
+              box-shadow 0.2s ease,
+              width 0.2s ease,
+              height 0.2s ease;
+}
+
+html.light .cursor-dot {
+  background-color: var(--color-gold);
 }
 
 /* Ring — lags behind, scales on hover */
@@ -47,7 +61,9 @@ html:not(.touch-device) .navbar__link {
   z-index: 99998;
   transform: translate(-50%, -50%);
   transition: transform var(--duration-normal) cubic-bezier(0.22, 1, 0.36, 1),
-              border-color var(--duration-fast) ease;
+              border-color var(--duration-fast) ease,
+              width var(--duration-normal) cubic-bezier(0.22, 1, 0.36, 1),
+              height var(--duration-normal) cubic-bezier(0.22, 1, 0.36, 1);
   --ring-scale: 1;
   --ring-opacity: 0.3;
   opacity: var(--ring-opacity);
@@ -57,25 +73,20 @@ html:not(.touch-device) .navbar__link {
 /* When hovering interactive elements */
 html:not(.touch-device) .cursor-dot.interactive {
   background-color: var(--color-gold);
-  box-shadow: 0 0 8px rgba(181, 138, 80, 0.6);
+  box-shadow: 0 0 10px rgba(181, 138, 80, 0.6);
   width: 8px;
   height: 8px;
 }
 
-html:not(.touch-device).light .cursor-dot {
+html.light .cursor-dot.interactive {
   background-color: var(--color-gold);
-  mix-blend-mode: normal;
-}
-
-html:not(.touch-device).light .cursor-dot.interactive {
-  background-color: var(--color-burgundy);
-  box-shadow: 0 0 8px rgba(181, 138, 80, 0.6);
+  box-shadow: 0 0 10px rgba(181, 138, 80, 0.6);
 }
 
 html:not(.touch-device) .cursor-ring.interactive {
   --ring-scale: 2.2;
   --ring-opacity: 0.5;
-  border-color: var(--color-ivory);
+  border-color: var(--color-gold);
 }
 
 /* Reduced motion */

@@ -1,0 +1,32 @@
+/* ═══════════════════════════════════════
+   Scroll Progress Bar
+   ═══════════════════════════════════════ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    var(--color-gold),
+    var(--color-gold-subtle),
+    var(--color-burgundy)
+  );
+  z-index: 10000;
+  width: 0%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px rgba(181, 138, 80, 0.4);
+}
+
+html.light .scroll-progress {
+  background: linear-gradient(90deg,
+    var(--color-burgundy),
+    var(--color-gold),
+    var(--color-gold-subtle)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    transition: none;
+  }
+}

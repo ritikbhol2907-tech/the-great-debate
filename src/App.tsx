@@ -1,6 +1,9 @@
 import { useState, useCallback, useEffect } from 'react';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { SoundProvider, useSound } from './context/SoundContext';
+import { Confetti } from './components/Confetti';
 import { CustomCursor } from './components/CustomCursor';
+import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { EventInfo } from './components/EventInfo';
@@ -9,10 +12,17 @@ import { DebateDetail } from './components/DebateDetail';
 import { About } from './components/About';
 import { Footer } from './components/Footer';
 import { ThemeToggle } from './components/ThemeToggle';
+import { useKonamiCode } from './hooks/useKonamiCode';
 import './App.css';
 
 function App() {
   useTheme(); // Ensure theme context is active
+  const { playReveal } = useSound();
+  const konamiActive = useKonamiCode({
+    onComplete: () => {
+      playReveal();
+    },
+  });
   const [isScrolled, setIsScrolled] = useState(false);
   const [view, setView] = useState<'main' | 'detail'>('main');
   const [debateId, setDebateId] = useState<string>('');
@@ -85,10 +95,13 @@ function App() {
   if (view === 'detail') {
     return (
       <div className="app">
+        <ScrollProgress />
+        <CustomCursor />
         <Navbar isScrolled={false} />
         <DebateDetail id={debateId} />
         <Footer />
         <ThemeToggle />
+        <Confetti active={konamiActive} />
       </div>
     );
   }
@@ -96,6 +109,7 @@ function App() {
   // Main page
   return (
     <div className="app">
+      <ScrollProgress />
       <CustomCursor />
       <Navbar isScrolled={isScrolled} />
       <main className="app__main">
@@ -106,15 +120,18 @@ function App() {
       </main>
       <Footer />
       <ThemeToggle />
+      <Confetti active={konamiActive} />
     </div>
   );
 }
 
-// Root wrapper to provide theme context
+// Root wrapper to provide theme and sound context
 function AppWrapper() {
   return (
     <ThemeProvider>
-      <App />
+      <SoundProvider>
+        <App />
+      </SoundProvider>
     </ThemeProvider>
   );
 }

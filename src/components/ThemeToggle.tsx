@@ -1,13 +1,23 @@
 import { useTheme } from '../context/ThemeContext';
+import { useSound } from '../context/SoundContext';
+import { useMagnetic } from '../hooks/useMagnetic';
 import './ThemeToggle.css';
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
+  const { playClick } = useSound();
+  const magneticRef = useMagnetic({ strength: 0.3 });
+
+  const handleClick = () => {
+    playClick();
+    toggleTheme();
+  };
 
   return (
     <button
+      ref={magneticRef as any}
       className="theme-toggle"
-      onClick={toggleTheme}
+      onClick={handleClick}
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
     >

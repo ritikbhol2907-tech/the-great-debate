@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './DebateDetail.css';
 import debatesData from '../data/debates.json';
@@ -41,6 +42,26 @@ export function DebateDetail({ id }: DebateDetailProps) {
   const prevId = prevDebate?.id ?? '';
   const nextId = nextDebate?.id ?? '';
 
+  // Animated counter for chapter number
+  const chapterNumber = parseInt(debate.id.replace('0', ''), 10);
+  const [displayNumber, setDisplayNumber] = useState(0);
+  const counterRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!chapterRevealed) return;
+    let start = 0;
+    const duration = 800;
+    const startTime = performance.now();
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      start = Math.round(eased * chapterNumber);
+      setDisplayNumber(start);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, [chapterRevealed, chapterNumber]);
+
   return (
     <section className="debate-detail">
       {/* ═══════════════════════════════════════
@@ -54,8 +75,8 @@ export function DebateDetail({ id }: DebateDetailProps) {
 
           <div className={`debate-detail__chapter-number ${chapterRevealed ? 'revealed' : ''}`}>
             <span className="debate-detail__chapter-label">Chapter</span>
-            <span className={`debate-detail__chapter-value reveal-chapter-number ${chapterRevealed ? 'revealed' : ''}`}>
-              {debate.id.replace('0', '')}
+            <span ref={counterRef} className={`debate-detail__chapter-value reveal-chapter-number ${chapterRevealed ? 'revealed' : ''}`}>
+              {displayNumber}
             </span>
           </div>
 
@@ -78,8 +99,8 @@ export function DebateDetail({ id }: DebateDetailProps) {
         <div className="debate-detail__participants-inner">
           <div className={`debate-detail__participants-grid reveal-fade-in-up ${participantsRevealed ? 'revealed' : ''}`} ref={participantsRef}>
             {/* FOR */}
-            <div className={`debate-detail__participant reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''}`}>
-              <span className="debate-detail__participant-label">For the Motion</span>
+            <div className={`debate-detail__participant reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''} debate-detail__participant--hover`}>
+              <span className="debate-detail__participant-label" style={{ transitionDelay: participantsRevealed ? '100ms' : '0ms' }}>For the Motion</span>
               <div className="debate-detail__participant-portrait">
                 {manifest ? (
                   <img
@@ -100,10 +121,10 @@ export function DebateDetail({ id }: DebateDetailProps) {
                   </div>
                 )}
               </div>
-              <span className="debate-detail__participant-position">FOR</span>
-              <h2 className="debate-detail__participant-name">{debate.participants.for.name}</h2>
-              <span className="debate-detail__participant-class">{debate.participants.for.class}</span>
-              <span className="debate-detail__participant-semester">Semester {debate.participants.for.semester}</span>
+              <span className="debate-detail__participant-position" style={{ transitionDelay: participantsRevealed ? '200ms' : '0ms' }}>FOR</span>
+              <h2 className="debate-detail__participant-name" style={{ transitionDelay: participantsRevealed ? '300ms' : '0ms' }}>{debate.participants.for.name}</h2>
+              <span className="debate-detail__participant-class" style={{ transitionDelay: participantsRevealed ? '400ms' : '0ms' }}>{debate.participants.for.class}</span>
+              <span className="debate-detail__participant-semester" style={{ transitionDelay: participantsRevealed ? '500ms' : '0ms' }}>Semester {debate.participants.for.semester}</span>
             </div>
 
             {/* VS separator */}
@@ -112,8 +133,8 @@ export function DebateDetail({ id }: DebateDetailProps) {
             </div>
 
             {/* AGAINST */}
-            <div className={`debate-detail__participant reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''}`}>
-              <span className="debate-detail__participant-label">Against the Motion</span>
+            <div className={`debate-detail__participant reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''} debate-detail__participant--hover`}>
+              <span className="debate-detail__participant-label" style={{ transitionDelay: participantsRevealed ? '100ms' : '0ms' }}>Against the Motion</span>
               <div className="debate-detail__participant-portrait">
                 {manifest ? (
                   <img
@@ -134,15 +155,15 @@ export function DebateDetail({ id }: DebateDetailProps) {
                   </div>
                 )}
               </div>
-              <span className="debate-detail__participant-position">AGAINST</span>
-              <h2 className="debate-detail__participant-name">{debate.participants.against.name}</h2>
-              <span className="debate-detail__participant-class">{debate.participants.against.class}</span>
-              <span className="debate-detail__participant-semester">Semester {debate.participants.against.semester}</span>
+              <span className="debate-detail__participant-position" style={{ transitionDelay: participantsRevealed ? '200ms' : '0ms' }}>AGAINST</span>
+              <h2 className="debate-detail__participant-name" style={{ transitionDelay: participantsRevealed ? '300ms' : '0ms' }}>{debate.participants.against.name}</h2>
+              <span className="debate-detail__participant-class" style={{ transitionDelay: participantsRevealed ? '400ms' : '0ms' }}>{debate.participants.against.class}</span>
+              <span className="debate-detail__participant-semester" style={{ transitionDelay: participantsRevealed ? '500ms' : '0ms' }}>Semester {debate.participants.against.semester}</span>
             </div>
           </div>
 
           {/* Elegant editorial divider */}
-          <div className={`debate-detail__section-divider reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''}`}>
+          <div className={`debate-detail__section-divider reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''} debate-detail__divider--animate`}>
             <div className="debate-detail__divider-line"></div>
             <span className="debate-detail__divider-diamond"></span>
             <div className="debate-detail__divider-line"></div>
@@ -162,7 +183,7 @@ export function DebateDetail({ id }: DebateDetailProps) {
           </div>
 
           <div className={`debate-detail__verdict-winner ${verdictRevealed ? 'revealed' : ''}`}>
-            <span className="debate-detail__verdict-winner-name">{debate.winner.name}</span>
+            <span className="debate-detail__verdict-winner-name" data-winner>{debate.winner.name}</span>
             <span className="debate-detail__verdict-winner-position">Wins in the {debate.winner.position} position</span>
           </div>
         </div>
@@ -174,7 +195,7 @@ export function DebateDetail({ id }: DebateDetailProps) {
       <div className="debate-detail__photo-section">
         <div className="debate-detail__photo-inner" ref={photoRef}>
           <h3 className="debate-detail__photo-heading">Group Photograph</h3>
-          <div className="debate-detail__group-photo-slot">
+          <div className="debate-detail__group-photo-slot debate-detail__photo-slot--hover">
             {manifest ? (
               <img
                 src={manifest.groupPhoto}
@@ -210,7 +231,7 @@ export function DebateDetail({ id }: DebateDetailProps) {
           </div>
           <div className="debate-detail__nav-arrows">
             {prevDebate ? (
-              <a href={`#results/${prevDebate.id}`} className="debate-detail__nav-link debate-detail__nav-link--prev">
+              <a href={`#results/${prevDebate.id}`} className="debate-detail__nav-link debate-detail__nav-link--prev debate-detail__nav-link--hover">
                 <span className="debate-detail__nav-link-direction">←</span>
                 <span className="debate-detail__nav-link-label">Debate {prevDebate.id.replace('0', '')}</span>
               </a>
@@ -222,7 +243,7 @@ export function DebateDetail({ id }: DebateDetailProps) {
             )}
 
             {nextDebate ? (
-              <a href={`#results/${nextDebate.id}`} className="debate-detail__nav-link debate-detail__nav-link--next">
+              <a href={`#results/${nextDebate.id}`} className="debate-detail__nav-link debate-detail__nav-link--next debate-detail__nav-link--hover">
                 <span className="debate-detail__nav-link-label">Debate {nextDebate.id.replace('0', '')}</span>
                 <span className="debate-detail__nav-link-direction">→</span>
               </a>

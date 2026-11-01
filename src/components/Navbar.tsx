@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { useSound } from '../context/SoundContext';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -6,6 +7,7 @@ interface NavbarProps {
 }
 
 export function Navbar({ isScrolled }: NavbarProps) {
+  const { playClick, playWhoosh } = useSound();
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -42,7 +44,16 @@ export function Navbar({ isScrolled }: NavbarProps) {
     };
   }, [mobileOpen]);
 
-  const handleClose = () => setMobileOpen(false);
+  const handleClose = () => {
+    playWhoosh();
+    setMobileOpen(false);
+  };
+
+  const handleToggle = () => {
+    playClick();
+    playWhoosh();
+    setMobileOpen(!mobileOpen);
+  };
 
   return (
     <nav
@@ -85,7 +96,7 @@ export function Navbar({ isScrolled }: NavbarProps) {
         {/* Mobile Hamburger */}
         <button
           className="navbar__hamburger"
-          onClick={() => setMobileOpen(!mobileOpen)}
+          onClick={handleToggle}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
@@ -110,10 +121,10 @@ export function Navbar({ isScrolled }: NavbarProps) {
             ref={menuRef}
             aria-hidden={!menuReady}
           >
-            <a href="#home" className="navbar__mobile-link" onClick={handleClose} role="menuitem">Home</a>
-            <a href="#event" className="navbar__mobile-link" onClick={handleClose} role="menuitem">Event</a>
-            <a href="#results" className="navbar__mobile-link" onClick={handleClose} role="menuitem">Results</a>
-            <a href="#about" className="navbar__mobile-link" onClick={handleClose} role="menuitem">About</a>
+            <a href="#home" className="navbar__mobile-link" onClick={() => { playClick(); handleClose(); }} role="menuitem">Home</a>
+            <a href="#event" className="navbar__mobile-link" onClick={() => { playClick(); handleClose(); }} role="menuitem">Event</a>
+            <a href="#results" className="navbar__mobile-link" onClick={() => { playClick(); handleClose(); }} role="menuitem">Results</a>
+            <a href="#about" className="navbar__mobile-link" onClick={() => { playClick(); handleClose(); }} role="menuitem">About</a>
           </div>
         </div>
       )}

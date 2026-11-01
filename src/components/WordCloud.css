@@ -1,0 +1,48 @@
+/* ═══════════════════════════════════════
+   Word Cloud — Floating Debate Keywords
+   ═══════════════════════════════════════ */
+.word-cloud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.word-cloud__word {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: wordDrift linear infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes wordDrift {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(calc(var(--drift-x, 0.5px) * 2), calc(var(--drift-y, -0.3px) * 2)) rotate(2deg);
+  }
+  50% {
+    transform: translate(calc(var(--drift-x, -0.3px) * 1.5), calc(var(--drift-y, 0.4px) * 1.5)) rotate(-1deg);
+  }
+  75% {
+    transform: translate(calc(var(--drift-x, 0.2px) * 2), calc(var(--drift-y, -0.2px) * 2)) rotate(1deg);
+  }
+}
+
+/* Light mode */
+html.light .word-cloud__word {
+  opacity: 0.08;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-cloud__word {
+    animation: none;
+  }
+}

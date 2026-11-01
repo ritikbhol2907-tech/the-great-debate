@@ -1,5 +1,7 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { useTextReveal } from '../hooks/useTextReveal';
+import { useMagnetic } from '../hooks/useMagnetic';
+import { WordCloud } from './WordCloud';
 import './Hero.css';
 
 interface HeroProps {
@@ -25,6 +27,7 @@ export function Hero({ onScrollChange }: HeroProps) {
   const mouseRef = useRef({ x: 0, y: 0 });
   const glowRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef(0);
+  const scrollIndicatorRef = useMagnetic({ strength: 0.5 });
 
   // Text reveal for title
   const titleReveal = useTextReveal({ totalChars: 12, staggerMs: 60, startDelayMs: 1200 });
@@ -212,6 +215,9 @@ export function Hero({ onScrollChange }: HeroProps) {
         />
         <div className="hero__gradient-bg"></div>
 
+        {/* Morphing word cloud — debate keywords */}
+        <WordCloud active={visible} />
+
         {/* Breathing ambient orbs */}
         <div className="hero__orb-wrapper hero__orb-wrapper--1">
           <div className="hero__orb hero__orb--burgundy"></div>
@@ -362,7 +368,10 @@ export function Hero({ onScrollChange }: HeroProps) {
           <div className={`hero__spacer ${visible ? 'animate-fade delay-6' : ''}`}></div>
 
           {/* Scroll indicator */}
-          <div className={`hero__scroll-indicator ${visible ? 'animate-fade-in delay-6' : ''}`}>
+          <div
+            ref={scrollIndicatorRef as any}
+            className={`hero__scroll-indicator ${visible ? 'animate-fade-in delay-6' : ''}`}
+          >
             <span className="hero__scroll-text text-small text-uppercase">Scroll</span>
             <span className="hero__scroll-line">
               <span className="hero__scroll-dot"></span>
