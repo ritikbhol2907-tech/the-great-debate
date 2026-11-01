@@ -1,0 +1,34 @@
+.label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border: 1px solid;
+  border-radius: 1px;
+}
+
+.label--sm {
+  font-size: var(--text-xs);
+  padding: 4px 12px;
+}
+
+.label--md {
+  font-size: var(--text-sm);
+}
+
+.label--gold {
+  color: var(--color-gold);
+  border-color: rgba(181, 138, 80, 0.4);
+}
+
+.label--burgundy {
+  color: var(--color-burgundy);
+  border-color: rgba(121, 45, 53, 0.4);
+}
+
+.label--sand {
+  color: var(--color-sand-dark);
+  border-color: rgba(213, 199, 175, 0.5);
+}

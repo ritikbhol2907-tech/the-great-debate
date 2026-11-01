@@ -1,0 +1,54 @@
+/* ── App wrapper ── */
+.app {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-ivory);
+}
+
+.app__main {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Selection color ── */
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+/* ── Link styles ── */
+a {
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+/* ── Focus visible ── */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ── Smooth section transitions ── */
+.section-transition {
+  position: relative;
+}
+
+.section-transition::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--color-gold-muted));
+}
+
+/* ── Horizontal rule editorial ── */
+hr.editorial-hr {
+  border: none;
+  height: 1px;
+  background-color: var(--color-sand-light);
+  margin: var(--space-2xl) auto;
+  max-width: 200px;
+}

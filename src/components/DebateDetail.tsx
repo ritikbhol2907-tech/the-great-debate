@@ -1,0 +1,240 @@
+import { useScrollReveal } from '../hooks/useScrollReveal';
+import './DebateDetail.css';
+import debatesData from '../data/debates.json';
+import photoManifest from '../data/photoManifest.json';
+
+interface DebateDetailProps {
+  id: string;
+}
+
+export function DebateDetail({ id }: DebateDetailProps) {
+  const debate = debatesData.debates.find((d) => d.id === id) ?? null;
+  const manifest = photoManifest[id as keyof typeof photoManifest];
+  const chapter = useScrollReveal({ threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+  const participants = useScrollReveal({ threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  const verdict = useScrollReveal({ threshold: 0.3, rootMargin: '0px 0px -40px 0px' });
+  const photo = useScrollReveal({ threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  // Destructure reveal values to avoid oxlint false positive on react(refs) rule
+  // These are plain boolean state values, NOT React refs
+  const { revealed: chapterRevealed, ref: chapterRef } = chapter;
+  const { revealed: participantsRevealed, ref: participantsRef } = participants;
+  const { revealed: verdictRevealed, ref: verdictRef } = verdict;
+  const { revealed: photoRevealed, ref: photoRef } = photo;
+
+  if (!debate) {
+    return (
+      <section className="debate-detail">
+        <div className="debate-detail__inner">
+          <p className="debate-detail__error">Debate not found.</p>
+          <a href="#results" className="debate-detail__back">
+            ← Back to Results
+          </a>
+        </div>
+      </section>
+    );
+  }
+
+  const debateIndex = debatesData.debates.findIndex((d) => d.id === id);
+  const prevDebate = debateIndex > 0 ? debatesData.debates[debateIndex - 1] : null;
+  const nextDebate = debateIndex < debatesData.debates.length - 1 ? debatesData.debates[debateIndex + 1] : null;
+  const prevId = prevDebate?.id ?? '';
+  const nextId = nextDebate?.id ?? '';
+
+  return (
+    <section className="debate-detail">
+      {/* ═══════════════════════════════════════
+          CHAPTER INTRODUCTION — Espresso dark
+          ═══════════════════════════════════════ */}
+      <div className="debate-detail__chapter">
+        <div className="debate-detail__chapter-inner" ref={chapterRef}>
+          <a href="#results" className="debate-detail__back">
+            ← Back to Results
+          </a>
+
+          <div className={`debate-detail__chapter-number ${chapterRevealed ? 'revealed' : ''}`}>
+            <span className="debate-detail__chapter-label">Chapter</span>
+            <span className={`debate-detail__chapter-value reveal-chapter-number ${chapterRevealed ? 'revealed' : ''}`}>
+              {debate.id.replace('0', '')}
+            </span>
+          </div>
+
+          <h1 className={`debate-detail__chapter-topic reveal-fade-in-up-slight ${chapterRevealed ? 'revealed' : ''}`}>
+            {debate.topic}
+          </h1>
+
+          <div className={`debate-detail__chapter-credit reveal-fade-in-up-slight ${chapterRevealed ? 'revealed' : ''}`}>
+            <span className="debate-detail__chapter-competition">The Great Debate — {debatesData.competition.year}</span>
+            <span className="debate-detail__chapter-separator">·</span>
+            <span className="debate-detail__chapter-campus">{debatesData.competition.campus}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* ═══════════════════════════════════════
+          PARTICIPANTS — Ivory light editorial
+          ═══════════════════════════════════════ */}
+      <div className="debate-detail__participants-section">
+        <div className="debate-detail__participants-inner">
+          <div className={`debate-detail__participants-grid reveal-fade-in-up ${participantsRevealed ? 'revealed' : ''}`} ref={participantsRef}>
+            {/* FOR */}
+            <div className={`debate-detail__participant reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''}`}>
+              <span className="debate-detail__participant-label">For the Motion</span>
+              <div className="debate-detail__participant-portrait">
+                {manifest ? (
+                  <img
+                    src={manifest.forPortrait}
+                    alt={`${debate.participants.for.name}, For the Motion, The Great Debate ${debatesData.competition.year}`}
+                    className={`debate-detail__portrait-image ${manifest.portraitFormat === 'landscape' ? 'debate-detail__portrait-image--landscape' : ''} ${participantsRevealed ? 'revealed' : ''}`}
+                    loading="lazy"
+                    width="300"
+                    height="400"
+                  />
+                ) : (
+                  <div className="debate-detail__portrait-placeholder">
+                    <svg className="debate-detail__portrait-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span className="debate-detail__portrait-text">Portrait</span>
+                  </div>
+                )}
+              </div>
+              <span className="debate-detail__participant-position">FOR</span>
+              <h2 className="debate-detail__participant-name">{debate.participants.for.name}</h2>
+              <span className="debate-detail__participant-class">{debate.participants.for.class}</span>
+              <span className="debate-detail__participant-semester">Semester {debate.participants.for.semester}</span>
+            </div>
+
+            {/* VS separator */}
+            <div className={`debate-detail__vs-separator ${participantsRevealed ? 'animate-fade delay-3' : ''}`}>
+              <span className="debate-detail__vs-symbol">VS</span>
+            </div>
+
+            {/* AGAINST */}
+            <div className={`debate-detail__participant reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''}`}>
+              <span className="debate-detail__participant-label">Against the Motion</span>
+              <div className="debate-detail__participant-portrait">
+                {manifest ? (
+                  <img
+                    src={manifest.againstPortrait}
+                    alt={`${debate.participants.against.name}, Against the Motion, The Great Debate ${debatesData.competition.year}`}
+                    className={`debate-detail__portrait-image ${participantsRevealed ? 'revealed' : ''}`}
+                    loading="lazy"
+                    width="300"
+                    height="400"
+                  />
+                ) : (
+                  <div className="debate-detail__portrait-placeholder">
+                    <svg className="debate-detail__portrait-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span className="debate-detail__portrait-text">Portrait</span>
+                  </div>
+                )}
+              </div>
+              <span className="debate-detail__participant-position">AGAINST</span>
+              <h2 className="debate-detail__participant-name">{debate.participants.against.name}</h2>
+              <span className="debate-detail__participant-class">{debate.participants.against.class}</span>
+              <span className="debate-detail__participant-semester">Semester {debate.participants.against.semester}</span>
+            </div>
+          </div>
+
+          {/* Elegant editorial divider */}
+          <div className={`debate-detail__section-divider reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''}`}>
+            <div className="debate-detail__divider-line"></div>
+            <span className="debate-detail__divider-diamond"></span>
+            <div className="debate-detail__divider-line"></div>
+          </div>
+        </div>
+      </div>
+
+      {/* ═══════════════════════════════════════
+          THE VERDICT — Burgundy announcement
+          ═══════════════════════════════════════ */}
+      <div className="debate-detail__verdict-section">
+        <div className="debate-detail__verdict-inner" ref={verdictRef}>
+          <div className={`debate-detail__verdict-label ${verdictRevealed ? 'revealed' : ''}`}>
+            <span className="debate-detail__verdict-rule"></span>
+            <span className="debate-detail__verdict-heading">The Verdict</span>
+            <span className="debate-detail__verdict-rule"></span>
+          </div>
+
+          <div className={`debate-detail__verdict-winner ${verdictRevealed ? 'revealed' : ''}`}>
+            <span className="debate-detail__verdict-winner-name">{debate.winner.name}</span>
+            <span className="debate-detail__verdict-winner-position">Wins in the {debate.winner.position} position</span>
+          </div>
+        </div>
+      </div>
+
+      {/* ═══════════════════════════════════════
+          GROUP PHOTO — Original event photograph
+          ═══════════════════════════════════════ */}
+      <div className="debate-detail__photo-section">
+        <div className="debate-detail__photo-inner" ref={photoRef}>
+          <h3 className="debate-detail__photo-heading">Group Photograph</h3>
+          <div className="debate-detail__group-photo-slot">
+            {manifest ? (
+              <img
+                src={manifest.groupPhoto}
+                alt={`Group photograph of ${debate.participants.for.name} and ${debate.participants.against.name} — "${debate.topic}", The Great Debate ${debatesData.competition.year}`}
+                className={`debate-detail__group-photo-image ${photoRevealed ? 'revealed' : ''}`}
+                loading="lazy"
+                width="900"
+                height="675"
+              />
+            ) : (
+              <div className="debate-detail__group-photo-placeholder">
+                <svg className="debate-detail__group-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+                <span className="debate-detail__group-photo-text">Event photograph forthcoming</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* ═══════════════════════════════════════
+          NAVIGATION — Espresso dark footer
+          ═══════════════════════════════════════ */}
+      <div className="debate-detail__nav">
+        <div className="debate-detail__nav-inner">
+          <div className="debate-detail__nav-links">
+            <a href="#results" className="debate-detail__nav-back">
+              Back to All Results
+            </a>
+          </div>
+          <div className="debate-detail__nav-arrows">
+            {prevDebate ? (
+              <a href={`#results/${prevDebate.id}`} className="debate-detail__nav-link debate-detail__nav-link--prev">
+                <span className="debate-detail__nav-link-direction">←</span>
+                <span className="debate-detail__nav-link-label">Debate {prevDebate.id.replace('0', '')}</span>
+              </a>
+            ) : (
+              <span className="debate-detail__nav-link debate-detail__nav-link--disabled">
+                <span className="debate-detail__nav-link-direction">←</span>
+                <span className="debate-detail__nav-link-label">Debate {prevId.replace('0', '')}</span>
+              </span>
+            )}
+
+            {nextDebate ? (
+              <a href={`#results/${nextDebate.id}`} className="debate-detail__nav-link debate-detail__nav-link--next">
+                <span className="debate-detail__nav-link-label">Debate {nextDebate.id.replace('0', '')}</span>
+                <span className="debate-detail__nav-link-direction">→</span>
+              </a>
+            ) : (
+              <span className="debate-detail__nav-link debate-detail__nav-link--disabled">
+                <span className="debate-detail__nav-link-label">Debate {nextId.replace('0', '')}</span>
+                <span className="debate-detail__nav-link-direction">→</span>
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

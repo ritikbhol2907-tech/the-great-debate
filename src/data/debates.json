@@ -1,0 +1,110 @@
+{
+  "competition": {
+    "title": "The Great Debate",
+    "year": 2026,
+    "date": "28 October 2026",
+    "campus": "NFSU Tripura Campus"
+  },
+  "debates": [
+    {
+      "id": "01",
+      "topic": "Should the truth always be told, even when it causes harm?",
+      "participants": {
+        "for": {
+          "name": "Aakarshan",
+          "class": "BSc - MSc Forensic Science",
+          "semester": "3"
+        },
+        "against": {
+          "name": "Surya Kiran",
+          "class": "BSc - MSc Forensic Science",
+          "semester": "1"
+        }
+      },
+      "winner": {
+        "name": "Surya Kiran",
+        "position": "AGAINST"
+      }
+    },
+    {
+      "id": "02",
+      "topic": "Is democracy always the best form of government?",
+      "participants": {
+        "for": {
+          "name": "Gopendra Sahu",
+          "class": "BSc - MSc Forensic Science",
+          "semester": "1"
+        },
+        "against": {
+          "name": "Harsh Vardhan Sharma",
+          "class": "BTech - MTech Computer Science Engineering Cyber Security",
+          "semester": "1"
+        }
+      },
+      "winner": {
+        "name": "Harsh Vardhan Sharma",
+        "position": "AGAINST"
+      }
+    },
+    {
+      "id": "03",
+      "topic": "Feminism",
+      "participants": {
+        "for": {
+          "name": "Simran Das",
+          "class": "BSc - MSc Forensic Science",
+          "semester": "3"
+        },
+        "against": {
+          "name": "Pixy",
+          "class": "BSc - MSc Forensic Science",
+          "semester": "3"
+        }
+      },
+      "winner": {
+        "name": "Pixy",
+        "position": "AGAINST"
+      }
+    },
+    {
+      "id": "04",
+      "topic": "Should public safety outweigh individual privacy?",
+      "participants": {
+        "for": {
+          "name": "Surabhi Singh",
+          "class": "BSc - MSc Forensic Science",
+          "semester": "1"
+        },
+        "against": {
+          "name": "Sidhant Singh Gaur",
+          "class": "BTech - MTech Computer Science Engineering Cyber Security",
+          "semester": "3"
+        }
+      },
+      "winner": {
+        "name": "Surabhi Singh",
+        "position": "FOR"
+      }
+    },
+    {
+      "id": "05",
+      "topic": "Is makeup really the way of confidence?",
+      "participants": {
+        "for": {
+          "name": "Ushashi Halder",
+          "class": "BSc - MSc Forensic Science",
+          "semester": "3"
+        },
+        "against": {
+          "name": "Anindita Dutta",
+          "class": "BSc - MSc Forensic Science",
+          "semester": "3"
+        }
+      },
+      "winner": {
+        "name": "Anindita Dutta",
+        "position": "AGAINST"
+      }
+    }
+  ]
+}

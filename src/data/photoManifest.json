@@ -1,0 +1,48 @@
+{
+  "01": {
+    "forPortrait": "/assets/debates/01/for.webp",
+    "forParticipant": "Aakarshan",
+    "againstPortrait": "/assets/debates/01/against.webp",
+    "againstParticipant": "Surya Kiran",
+    "groupPhoto": "/assets/debates/01/group.webp",
+    "sourceDir": "Aakarshan vs Surya Kiran",
+    "portraitFormat": "portrait"
+  },
+  "02": {
+    "forPortrait": "/assets/debates/02/for.webp",
+    "forParticipant": "Gopendra Sahu",
+    "againstPortrait": "/assets/debates/02/against.webp",
+    "againstParticipant": "Harsh Vardhan Sharma",
+    "groupPhoto": "/assets/debates/02/group.webp",
+    "sourceDir": "Harsh Vardhan Sharma vs Gopendra Sahu",
+    "portraitFormat": "portrait"
+  },
+  "03": {
+    "forPortrait": "/assets/debates/03/for.webp",
+    "forParticipant": "Simran Das",
+    "againstPortrait": "/assets/debates/03/against.webp",
+    "againstParticipant": "Pixy",
+    "groupPhoto": "/assets/debates/03/group.webp",
+    "sourceDir": "Simran Das vs Pixy",
+    "portraitFormat": "portrait"
+  },
+  "04": {
+    "forPortrait": "/assets/debates/04/for.webp",
+    "forParticipant": "Surabhi Singh",
+    "againstPortrait": "/assets/debates/04/against.webp",
+    "againstParticipant": "Sidhant Singh Gaur",
+    "groupPhoto": "/assets/debates/04/group.webp",
+    "sourceDir": "Surabhi Singh vs Sidhant Singh Gaur",
+    "portraitFormat": "landscape",
+    "portraitNote": "Surabhi Singh Solo.jpg is landscape (4032x3024). Requires individual crop handling with object-position adjustment."
+  },
+  "05": {
+    "forPortrait": "/assets/debates/05/for.webp",
+    "forParticipant": "Ushashi Halder",
+    "againstPortrait": "/assets/debates/05/against.webp",
+    "againstParticipant": "Anindita Dutta",
+    "groupPhoto": "/assets/debates/05/group.webp",
+    "sourceDir": "Ushashi Halder vs Anindita Dutta",
+    "portraitFormat": "portrait"
+  }
+}

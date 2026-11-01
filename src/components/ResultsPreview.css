@@ -1,0 +1,183 @@
+.results-section {
+  padding: var(--space-5xl) var(--space-xl);
+  background-color: var(--color-espresso);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle radial gradient for depth */
+.results-section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 700px;
+  height: 700px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(121, 45, 53, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.results-section__inner {
+  max-width: 840px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  position: relative;
+  z-index: 1;
+}
+
+/* Photography preparation — debate image slots */
+.results-section__photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: 700px;
+  margin-top: var(--space-md);
+}
+
+/* ── Label ── */
+.results-section__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.results-section__label-line {
+  width: 30px;
+  height: 1px;
+  background-color: var(--color-gold);
+  opacity: 0.6;
+}
+
+.results-section__label-text {
+  color: var(--color-gold);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+/* ── Title ── */
+.results-section__title {
+  font-size: clamp(2.5rem, 5vw, 4.8rem);
+  font-weight: 500;
+  color: var(--color-ivory);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-align: center;
+  margin: 0;
+}
+
+.results-section__title-accent {
+  color: var(--color-gold);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ── Divider ── */
+.results-section__divider {
+  display: flex;
+  justify-content: center;
+}
+
+.results-section__diamond {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-gold);
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+
+/* ── Quote ── */
+.results-section__quote {
+  margin: var(--space-xl) 0;
+  padding: 0 var(--space-md);
+  text-align: center;
+  position: relative;
+}
+
+.results-section__quote-mark {
+  font-family: var(--font-display);
+  font-size: 6rem;
+  color: var(--color-gold-muted);
+  position: absolute;
+  top: -1.5rem;
+  left: -0.5rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.results-section__quote-text {
+  font-size: var(--text-xl);
+  color: var(--color-ivory);
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+
+.results-section__quote-attribution {
+  display: block;
+  margin-top: var(--space-md);
+  color: var(--color-sand-dark);
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+/* ── Coming soon ── */
+.results-section__coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.results-section__coming-line {
+  width: 60px;
+  height: 1px;
+  background-color: rgba(181, 138, 80, 0.3);
+}
+
+.results-section__coming-text {
+  font-family: var(--font-editorial);
+  font-size: var(--text-lg);
+  color: var(--color-sand);
+  font-style: italic;
+}
+
+.results-section__coming-subtext {
+  color: var(--color-sand-dark);
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 600px) {
+  .results-section {
+    padding: var(--space-4xl) var(--space-md);
+  }
+
+  .results-section__title {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .results-section__quote-mark {
+    font-size: 3.5rem;
+    top: -0.75rem;
+    left: 0;
+  }
+
+  .results-section__quote-text {
+    font-size: var(--text-base);
+    line-height: 1.65;
+  }
+
+  .results-section__photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results-section::before {
+    animation: none;
+  }
+}

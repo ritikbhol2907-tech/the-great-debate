@@ -1,0 +1,556 @@
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS — EDITORIAL LUXURY × CINEMATIC
+   ═══════════════════════════════════════════ */
+
+:root {
+  /* ── Palette ── */
+  --color-burgundy: #792D35;
+  --color-burgundy-deep: #5A1F26;
+  --color-ivory: #F1E9DA;
+  --color-ivory-pure: #F7F1E5;
+  --color-espresso: #302522;
+  --color-espresso-light: #4A3B36;
+  --color-gold: #B58A50;
+  --color-gold-subtle: #C9A66E;
+  --color-gold-muted: rgba(181, 138, 80, 0.3);
+  --color-sand: #D5C7AF;
+  --color-sand-light: #E8DFCE;
+  --color-sand-dark: #B8A991;
+
+  /* ── Surfaces ── */
+  --surface-espresso: var(--color-espresso);
+  --surface-ivory: var(--color-ivory);
+  --surface-burgundy: var(--color-burgundy);
+
+  /* ── Typography scale ── */
+  --text-xs: clamp(0.7rem, 0.65rem + 0.25vw, 0.8rem);
+  --text-sm: clamp(0.8rem, 0.75rem + 0.3vw, 0.9rem);
+  --text-base: clamp(0.9rem, 0.85rem + 0.35vw, 1.05rem);
+  --text-lg: clamp(1.05rem, 0.95rem + 0.5vw, 1.25rem);
+  --text-xl: clamp(1.3rem, 1.15rem + 0.7vw, 1.55rem);
+  --text-2xl: clamp(1.55rem, 1.25rem + 1.2vw, 2.1rem);
+  --text-3xl: clamp(2.1rem, 1.6rem + 2vw, 3.1rem);
+  --text-hero: clamp(2.5rem, 1.8rem + 3.5vw, 5rem);
+  --text-hero-large: clamp(3rem, 2rem + 5vw, 7rem);
+
+  /* ── Fonts ── */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ── Spacing ── */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
+
+  /* ── Transitions ── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 700ms;
+  --duration-linger: 1000ms;
+
+  /* ── Motion tokens ── */
+  --motion-transform: translateY(20px);
+  --motion-transform-slight: translateY(8px);
+  --motion-opacity: 0;
+  --motion-scale: 0.97;
+
+  /* ── Paper texture overlay ── */
+  --paper-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--color-espresso);
+  background-color: var(--color-ivory);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  -webkit-font-feature-settings: 'liga' 1, 'calt' 1;
+  font-feature-settings: 'liga' 1, 'calt' 1;
+}
+
+/* ── Body paragraph styles ── */
+p {
+  line-height: 1.7;
+  color: var(--color-espresso);
+}
+
+p.editorial {
+  font-family: var(--font-editorial);
+  font-size: var(--text-lg);
+  line-height: 1.75;
+  color: var(--color-espresso-light);
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--color-espresso);
+}
+
+h1 {
+  font-size: var(--text-hero-large);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+h2 {
+  font-size: var(--text-hero);
+  letter-spacing: -0.035em;
+  line-height: 1.0;
+}
+
+h3 {
+  font-size: var(--text-3xl);
+  line-height: 1.1;
+}
+
+h4 {
+  font-size: var(--text-2xl);
+}
+
+.editorial-heading {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.text-burgundy { color: var(--color-burgundy); }
+.text-gold { color: var(--color-gold); }
+.text-sand { color: var(--color-sand-dark); }
+
+.text-uppercase {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
+.text-small {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+/* ── Backgrounds ── */
+.bg-espresso {
+  background-color: var(--color-espresso);
+  color: var(--color-ivory);
+}
+
+.bg-espresso h1,
+.bg-espresso h2,
+.bg-espresso h3,
+.bg-espresso h4 {
+  color: var(--color-ivory);
+}
+
+.bg-ivory {
+  background-color: var(--color-ivory);
+  color: var(--color-espresso);
+}
+
+.bg-ivory::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper-noise);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Paper texture ── */
+.paper-texture {
+  position: relative;
+}
+
+.paper-texture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper-noise);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.paper-texture > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Divider ── */
+.editorial-divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) 0;
+}
+
+.editorial-divider .line {
+  flex: 1;
+  max-width: 200px;
+  height: 1px;
+  background-color: var(--color-sand);
+}
+
+.editorial-divider .line-gold {
+  background-color: var(--color-gold-muted);
+}
+
+.editorial-divider .diamond {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ── Fade-in animations ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes goldShimmer {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ── Scroll reveal entrance ── */
+@keyframes revealFadeUp {
+  from {
+    opacity: var(--motion-opacity);
+    transform: var(--motion-transform);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealFadeSlight {
+  from {
+    opacity: var(--motion-opacity);
+    transform: var(--motion-transform-slight);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealScaleIn {
+  from {
+    opacity: var(--motion-opacity);
+    transform: scale(var(--motion-scale));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Image reveal (mask sweep) ── */
+@keyframes revealImage {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+/* ── Gold accent glow ── */
+@keyframes goldGentlePulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ── Chapter number reveal ── */
+@keyframes chapterNumberReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+  }
+  to {
+    opacity: 0.08;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Verdict name entrance ── */
+@keyframes verdictReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* ── Animation classes ── */
+.animate-fade-in {
+  animation: fadeIn var(--duration-slow) var(--ease-out) both;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp var(--duration-slow) var(--ease-out) both;
+}
+
+.animate-fade-in-up-slight {
+  animation: revealFadeSlight var(--duration-normal) var(--ease-out) both;
+}
+
+.animate-slide-left {
+  animation: slideInLeft var(--duration-normal) var(--ease-out) both;
+}
+
+.animate-slide-right {
+  animation: slideInRight var(--duration-normal) var(--ease-out) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn var(--duration-slow) var(--ease-out) both;
+}
+
+/* ── Scroll-reveal equivalents (same names, state-driven) ── */
+.reveal-fade-in {
+  opacity: var(--motion-opacity);
+  transform: translateY(20px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal-fade-in.revealed,
+.reveal-fade-in-up.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-fade-in-up {
+  opacity: var(--motion-opacity);
+  transform: translateY(20px);
+  transition: opacity var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out);
+}
+
+.reveal-fade-in-up.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-slide-right {
+  opacity: var(--motion-opacity);
+  transform: translateX(-24px);
+  transition: opacity var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out);
+}
+
+.reveal-slide-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-fade-in-up-slight {
+  opacity: var(--motion-opacity);
+  transform: translateY(8px);
+  transition: opacity var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.reveal-fade-in-up-slight.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-scale-in {
+  opacity: var(--motion-opacity);
+  transform: scale(0.97);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal-scale-in.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.reveal-image {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--duration-linger) var(--ease-out-expo);
+}
+
+.reveal-image.revealed {
+  clip-path: inset(0 0% 0 0);
+}
+
+/* ── Chapter number reveal ── */
+.reveal-chapter-number {
+  opacity: 0.08;
+  transform: scale(1);
+  transition: opacity var(--duration-linger) var(--ease-out),
+              transform var(--duration-linger) var(--ease-out-expo);
+}
+
+.reveal-chapter-number.revealed {
+  opacity: 0.08;
+  transform: scale(1);
+}
+
+/* ── Delay offsets ── */
+.delay-1 { animation-delay: 100ms; }
+.delay-2 { animation-delay: 200ms; }
+.delay-3 { animation-delay: 300ms; }
+.delay-4 { animation-delay: 400ms; }
+.delay-5 { animation-delay: 500ms; }
+.delay-6 { animation-delay: 600ms; }
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-fade-in,
+  .animate-fade-in-up,
+  .animate-slide-left,
+  .animate-slide-right,
+  .animate-scale-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Text/content elements — always fully visible */
+  .reveal-fade-in,
+  .reveal-fade-in-up,
+  .reveal-fade-in-up-slight,
+  .reveal-slide-right,
+  .reveal-scale-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Image sweep — fully unclipped */
+  .reveal-image {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Chapter number — intentionally faint */
+  .reveal-chapter-number {
+    opacity: 0.08;
+    transform: none;
+  }
+
+  .verdict-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-espresso-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
