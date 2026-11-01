@@ -1,0 +1,21 @@
+.floating-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Only show in dark mode */
+html:not(.light) .floating-particles {
+  display: block;
+}
+
+html.light .floating-particles {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-particles {
+    display: none !important;
+  }
+}

@@ -1,6 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './DebateDetail.css';
+import { DebateReplay } from './DebateReplay';
+import { QuoteCard } from './QuoteCard';
+import { GroupPhotoViewer } from './GroupPhotoViewer';
+import { MorphingShapes } from './MorphingShapes';
 import debatesData from '../data/debates.json';
 import photoManifest from '../data/photoManifest.json';
 
@@ -23,7 +27,10 @@ export function DebateDetail({ id }: DebateDetailProps) {
   const { revealed: verdictRevealed, ref: verdictRef } = verdict;
   const { revealed: photoRevealed, ref: photoRef } = photo;
 
-  if (!debate) {
+  const tiltStyle = (active: boolean) => ({
+    transform: active ? `perspective(800px) rotateX(${tiltState.x}deg) rotateY(${tiltState.y}deg) scale3d(1.01, 1.01, 1.01)` : 'none',
+    transition: active ? 'transform 0.15s ease-out' : 'transform 0.5s var(--ease-out-expo)',
+  });
     return (
       <section className="debate-detail">
         <div className="debate-detail__inner">
@@ -62,6 +69,16 @@ export function DebateDetail({ id }: DebateDetailProps) {
     requestAnimationFrame(tick);
   }, [chapterRevealed, chapterNumber]);
 
+  // 3D tilt effect for participant portraits
+  const [tiltState, setTiltState] = useState({ x: 0, y: 0, active: false });
+  const handleTilt = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTiltState({ x: y * -8, y: x * 8, active: true });
+  }, []);
+  const resetTilt = useCallback(() => setTiltState({ x: 0, y: 0, active: false }), []);
+
   return (
     <section className="debate-detail">
       {/* ═══════════════════════════════════════
@@ -99,9 +116,13 @@ export function DebateDetail({ id }: DebateDetailProps) {
         <div className="debate-detail__participants-inner">
           <div className={`debate-detail__participants-grid reveal-fade-in-up ${participantsRevealed ? 'revealed' : ''}`} ref={participantsRef}>
             {/* FOR */}
-            <div className={`debate-detail__participant reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''} debate-detail__participant--hover`}>
+            <div className={`debate-detail__participant reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''} debate-detail__participant--hover`}
+              onMouseMove={handleTilt}
+              onMouseLeave={resetTilt}
+              style={tiltStyle(tiltState.active)}
+            >
               <span className="debate-detail__participant-label" style={{ transitionDelay: participantsRevealed ? '100ms' : '0ms' }}>For the Motion</span>
-              <div className="debate-detail__participant-portrait">
+              <div className="debate-detail__participant-portrait debate-detail__participant-tilt">
                 {manifest ? (
                   <img
                     src={manifest.forPortrait}
@@ -133,7 +154,11 @@ export function DebateDetail({ id }: DebateDetailProps) {
             </div>
 
             {/* AGAINST */}
-            <div className={`debate-detail__participant reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''} debate-detail__participant--hover`}>
+            <div className={`debate-detail__participant reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''} debate-detail__participant--hover`}
+              onMouseMove={handleTilt}
+              onMouseLeave={resetTilt}
+              style={tiltStyle(tiltState.active)}
+            >
               <span className="debate-detail__participant-label" style={{ transitionDelay: participantsRevealed ? '100ms' : '0ms' }}>Against the Motion</span>
               <div className="debate-detail__participant-portrait">
                 {manifest ? (
@@ -195,18 +220,10 @@ export function DebateDetail({ id }: DebateDetailProps) {
       <div className="debate-detail__photo-section">
         <div className="debate-detail__photo-inner" ref={photoRef}>
           <h3 className="debate-detail__photo-heading">Group Photograph</h3>
-          <div className="debate-detail__group-photo-slot debate-detail__photo-slot--hover">
-            {manifest ? (
-              <img
-                src={manifest.groupPhoto}
-                alt={`Group photograph of ${debate.participants.for.name} and ${debate.participants.against.name} — "${debate.topic}", The Great Debate ${debatesData.competition.year}`}
-                className={`debate-detail__group-photo-image ${photoRevealed ? 'revealed' : ''}`}
-                loading="lazy"
-                width="900"
-                height="675"
-              />
-            ) : (
-              <div className="debate-detail__group-photo-placeholder">
+          {manifest?.groupPhoto ? (
+            <GroupPhotoViewer src={manifest.groupPhoto} alt={`Group photograph of ${debate.participants.for.name} and ${debate.participants.against.name} — "${debate.topic}", The Great Debate ${debatesData.competition.year}`} />
+          ) : (
+            <div className="debate-detail__group-photo-placeholder">
                 <svg className="debate-detail__group-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                   <circle cx="8.5" cy="8.5" r="1.5" />
@@ -215,6 +232,38 @@ export function DebateDetail({ id }: DebateDetailProps) {
                 <span className="debate-detail__group-photo-text">Event photograph forthcoming</span>
               </div>
             )}
+          </div>
+        </div>
+      </div>
+
+      {/* ═══════════════════════════════════════
+          DEBATE REPLAY — Argument explorer
+          ═══════════════════════════════════════ */}
+      <div className="debate-detail__replay-section">
+        <div className="debate-detail__replay-inner" ref={photoRef}>
+          <DebateReplay debateId={id} />
+        </div>
+      </div>
+
+      {/* ═══════════════════════════════════════
+          QUOTES — Key arguments as pull quotes
+          ═══════════════════════════════════════ */}
+      <div className="debate-detail__quotes-section">
+        <div className="debate-detail__quotes-inner">
+          <h3 className="debate-detail__quotes-heading">Key Arguments</h3>
+          <div className="debate-detail__quotes-grid">
+            <QuoteCard
+              quote="Truth is the foundation of trust in any relationship"
+              speaker={debate.participants.for.name}
+              position="FOR"
+              delay={200}
+            />
+            <QuoteCard
+              quote="Compassion sometimes requires withholding painful truths"
+              speaker={debate.participants.against.name}
+              position="AGAINST"
+              delay={500}
+            />
           </div>
         </div>
       </div>

@@ -1,0 +1,195 @@
+/* ═══════════════════════════════════════════════════════
+   DEBATE REPLAY — Split-screen argument explorer
+   ═══════════════════════════════════════════════════════ */
+
+.debate-replay {
+  background-color: var(--color-espresso);
+  border-radius: 6px;
+  padding: clamp(24px, 4vh, 48px);
+  color: var(--color-ivory);
+  border: 1px solid rgba(181, 138, 80, 0.1);
+}
+
+html.light .debate-replay {
+  background-color: #F7F1E5;
+  border-color: rgba(181, 138, 80, 0.15);
+}
+
+.debate-replay__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  margin: 0 0 var(--space-xs);
+  color: var(--color-gold);
+}
+
+html.light .debate-replay__title {
+  color: var(--color-espresso);
+}
+
+.debate-replay__subtitle {
+  font-family: var(--font-editorial);
+  font-size: var(--text-base);
+  font-style: italic;
+  color: var(--color-sand);
+  opacity: 0.6;
+  margin: 0 0 var(--space-xl);
+}
+
+html.light .debate-replay__subtitle {
+  color: var(--color-espresso-light);
+}
+
+/* ── Tabs ── */
+.debate-replay__tabs {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  border-bottom: 1px solid rgba(181, 138, 80, 0.15);
+  padding-bottom: var(--space-md);
+}
+
+.debate-replay__tab {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+  opacity: 0.4;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 2px;
+  transition: color 0.3s var(--ease-out), opacity 0.3s var(--ease-out), background 0.3s var(--ease-out);
+}
+
+.debate-replay__tab:hover {
+  opacity: 0.7;
+}
+
+.debate-replay__tab--active {
+  color: var(--color-gold);
+  opacity: 1;
+  background: rgba(181, 138, 80, 0.08);
+}
+
+html.light .debate-replay__tab {
+  color: var(--color-espresso-light);
+}
+
+html.light .debate-replay__tab--active {
+  background: rgba(181, 138, 80, 0.1);
+  color: var(--color-burgundy);
+}
+
+.debate-replay__tab-icon {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* ── Arguments ── */
+.debate-replay__arguments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.debate-replay__argument {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+  padding: var(--space-lg);
+  border-radius: 4px;
+  border-left: 3px solid;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: argumentReveal 0.4s var(--ease-out) both;
+}
+
+@keyframes argumentReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.debate-replay__argument--for {
+  border-color: var(--color-gold);
+  background: rgba(181, 138, 80, 0.04);
+}
+
+html.light .debate-replay__argument--for {
+  background: rgba(181, 138, 80, 0.06);
+}
+
+.debate-replay__argument--against {
+  border-color: var(--color-burgundy);
+  background: rgba(121, 45, 53, 0.04);
+}
+
+html.light .debate-replay__argument--against {
+  background: rgba(121, 45, 53, 0.05);
+}
+
+.debate-replay__argument-number {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-gold);
+  opacity: 0.3;
+  min-width: 2ch;
+}
+
+html.light .debate-replay__argument-number {
+  color: var(--color-espresso-light);
+}
+
+.debate-replay__argument-text {
+  font-family: var(--font-editorial);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  line-height: 1.6;
+  color: var(--color-ivory);
+  margin: 0;
+}
+
+html.light .debate-replay__argument-text {
+  color: var(--color-espresso);
+}
+
+/* ── Verdict ── */
+.debate-replay__verdict {
+  text-align: center;
+  padding: var(--space-lg);
+  background: rgba(181, 138, 80, 0.06);
+  border-radius: 4px;
+  border: 1px solid rgba(181, 138, 80, 0.15);
+}
+
+html.light .debate-replay__verdict {
+  background: rgba(181, 138, 80, 0.08);
+}
+
+.debate-replay__verdict-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-xs);
+}
+
+.debate-replay__verdict-winner {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-ivory);
+}
+
+html.light .debate-replay__verdict-winner {
+  color: var(--color-espresso);
+}

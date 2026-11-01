@@ -52,3 +52,36 @@ hr.editorial-hr {
   margin: var(--space-2xl) auto;
   max-width: 200px;
 }
+
+/* ═══════════════════════════════════════════════════════
+   PAGE TRANSITION — Fade between main and detail views
+   ═══════════════════════════════════════════════════════ */
+
+.app--transitioning {
+  animation: pageTransition 0.4s var(--ease-out);
+}
+
+@keyframes pageTransition {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   3D TILT — Participant portrait tilt effect
+   ═══════════════════════════════════════════════════════ */
+
+.debate-detail__participant-tilt {
+  transition: transform 0.15s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
+}

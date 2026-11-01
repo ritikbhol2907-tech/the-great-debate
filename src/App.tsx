@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { SoundProvider, useSound } from './context/SoundContext';
 import { Confetti } from './components/Confetti';
@@ -12,6 +12,13 @@ import { DebateDetail } from './components/DebateDetail';
 import { About } from './components/About';
 import { Footer } from './components/Footer';
 import { ThemeToggle } from './components/ThemeToggle';
+import { PageLoad } from './components/PageLoad';
+import { FloatingParticles } from './components/FloatingParticles';
+import { StatsTicker } from './components/StatsTicker';
+import { MorphingShapes } from './components/MorphingShapes';
+import { DebateTimeline } from './components/DebateTimeline';
+import { AudioAtmosphere } from './components/AudioAtmosphere';
+import { EasterEggOverlay, useEasterEgg } from './components/EasterEgg';
 import { useKonamiCode } from './hooks/useKonamiCode';
 import './App.css';
 
@@ -23,6 +30,23 @@ function App() {
       playReveal();
     },
   });
+
+  // Page load
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Page transition
+  const [transitioning, setTransitioning] = useState(false);
+  const prevViewRef = useRef<'main' | 'detail'>('main');
+
+  // Easter egg
+  const [showEasterEgg, setShowEasterEgg] = useState(false);
+  useEasterEgg({
+    onComplete: () => setShowEasterEgg(true),
+  });
+
+  // Audio atmosphere
+  const [audioMuted, setAudioMuted] = useState(true);
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [view, setView] = useState<'main' | 'detail'>('main');
   const [debateId, setDebateId] = useState<string>('');
@@ -62,9 +86,16 @@ function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  // Scroll to top on route change
+  // Scroll to top on route change with page transition
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (prevViewRef.current !== view) {
+      setTransitioning(true);
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => setTransitioning(false), 200);
+      }, 200);
+      prevViewRef.current = view;
+    }
   }, [view, debateId]);
 
   // Handle smooth scrolling for main page anchor links
@@ -94,21 +125,29 @@ function App() {
   // Render individual debate detail
   if (view === 'detail') {
     return (
-      <div className="app">
+      <div className={`app ${transitioning ? 'app--transitioning' : ''}`}>
+        {isLoading ? null : <FloatingParticles />}
+        {isLoading ? null : <StatsTicker />}
         <ScrollProgress />
         <CustomCursor />
         <Navbar isScrolled={false} />
         <DebateDetail id={debateId} />
         <Footer />
         <ThemeToggle />
+        <AudioAtmosphere isMuted={audioMuted} onToggle={setAudioMuted} />
         <Confetti active={konamiActive} />
+        {showEasterEgg && <EasterEggOverlay visible={showEasterEgg} onClose={() => setShowEasterEgg(false)} />}
       </div>
     );
   }
 
   // Main page
   return (
-    <div className="app">
+    <div className={`app ${transitioning ? 'app--transitioning' : ''}`}>
+      {isLoading ? null : <FloatingParticles />}
+      {isLoading ? null : <StatsTicker />}
+      {isLoading ? null : <MorphingShapes variant="hero" />}
+      <PageLoad onComplete={() => setIsLoading(false)} />
       <ScrollProgress />
       <CustomCursor />
       <Navbar isScrolled={isScrolled} />
@@ -116,11 +155,14 @@ function App() {
         <Hero onScrollChange={handleScrollChange} />
         <EventInfo />
         <Results />
+        <DebateTimeline />
         <About />
       </main>
       <Footer />
       <ThemeToggle />
+      <AudioAtmosphere isMuted={audioMuted} onToggle={setAudioMuted} />
       <Confetti active={konamiActive} />
+      {showEasterEgg && <EasterEggOverlay visible={showEasterEgg} onClose={() => setShowEasterEgg(false)} />}
     </div>
   );
 }

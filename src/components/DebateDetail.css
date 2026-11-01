@@ -1200,6 +1200,84 @@ html.light .debate-detail__nav-link-label {
 }
 
 /* ═══════════════════════════════════════
+   DEBATE REPLAY — Argument explorer
+   ═══════════════════════════════════════ */
+
+.debate-detail__replay-section {
+  background-color: var(--color-ivory);
+  padding: clamp(40px, 8vh, 80px) var(--space-xl);
+}
+
+html.light .debate-detail__replay-section {
+  background-color: #F7F1E5;
+}
+
+.debate-detail__replay-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════
+   QUOTES — Key arguments pull quotes
+   ═══════════════════════════════════════ */
+
+.debate-detail__quotes-section {
+  background-color: var(--color-espresso);
+  padding: clamp(40px, 8vh, 80px) var(--space-xl);
+}
+
+.debate-detail__quotes-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.debate-detail__quotes-heading {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 var(--space-2xl);
+  opacity: 0.7;
+}
+
+.debate-detail__quotes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+}
+
+/* ═══════════════════════════════════════
+   MORPHING SHAPES — Verdict background
+   ═══════════════════════════════════════ */
+
+.debate-detail__verdict-section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — Quotes grid
+   ═══════════════════════════════════════ */
+@media (max-width: 768px) {
+  .debate-detail__quotes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .debate-detail__replay-section {
+    padding: clamp(30px, 6vh, 60px) var(--space-md);
+  }
+
+  .debate-detail__quotes-section {
+    padding: clamp(30px, 6vh, 60px) var(--space-md);
+  }
+}
+
+/* ═══════════════════════════════════════
    Reduced motion
    ═══════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,64 @@
+/* ═══════════════════════════════════════════════════════
+   STATS TICKER — Thin animated bar at top of page
+   ═══════════════════════════════════════════════════════ */
+
+.stats-ticker {
+  position: relative;
+  background-color: var(--color-espresso);
+  border-bottom: 1px solid rgba(181, 138, 80, 0.1);
+  z-index: 10;
+  overflow: hidden;
+}
+
+html.light .stats-ticker {
+  background-color: #2A1F1A;
+}
+
+.stats-ticker__inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-sm) var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.stats-ticker__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stats-ticker__number {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-gold);
+  line-height: 1;
+  min-width: 2ch;
+  text-align: center;
+}
+
+.stats-ticker__label {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+  opacity: 0.5;
+}
+
+.stats-ticker__divider {
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(to bottom, transparent, rgba(181, 138, 80, 0.3), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-ticker__number {
+    transition: none;
+  }
+}
