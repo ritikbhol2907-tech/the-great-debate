@@ -438,6 +438,104 @@
 }
 
 /* ═══════════════════════════════════════
+   Light Mode Overrides
+   ═══════════════════════════════════════ */
+html.light .results-section {
+  background-color: var(--color-ivory-pure);
+}
+
+html.light .results-section::before {
+  opacity: 0.04;
+}
+
+html.light .results-section__label-line {
+  background-color: var(--color-gold);
+}
+
+html.light .results-section__label-text {
+  color: var(--color-gold);
+}
+
+html.light .results-section__title {
+  color: var(--color-espresso);
+}
+
+html.light .results-section__title-accent {
+  color: var(--color-burgundy);
+}
+
+html.light .results-section__diamond {
+  background-color: var(--color-gold);
+}
+
+html.light .results-card {
+  background-color: rgba(241, 233, 218, 0.6);
+  border-color: rgba(181, 138, 80, 0.2);
+}
+
+html.light .results-card:hover {
+  background-color: rgba(241, 233, 218, 0.8);
+  border-color: rgba(181, 138, 80, 0.4);
+}
+
+html.light .results-card__number-label {
+  color: var(--color-gold);
+}
+
+html.light .results-card__number-value {
+  color: var(--color-gold);
+}
+
+html.light .results-card__topic {
+  color: var(--color-espresso);
+}
+
+html.light .results-card__position {
+  color: var(--color-gold);
+}
+
+html.light .results-card__participant-name {
+  color: var(--color-espresso);
+}
+
+html.light .results-card__participant-meta {
+  color: var(--color-sand-dark);
+}
+
+html.light .results-card__vs {
+  color: var(--color-espresso-light);
+}
+
+html.light .results-card__winner-label {
+  color: var(--color-gold);
+}
+
+html.light .results-card__winner-name {
+  color: var(--color-burgundy);
+}
+
+html.light .results-card__winner-position {
+  color: var(--color-gold);
+}
+
+html.light .results-card__winner {
+  border-top-color: rgba(181, 138, 80, 0.2);
+}
+
+html.light .results-card__navigate {
+  color: var(--color-espresso-light);
+}
+
+html.light .results-card:hover .results-card__navigate {
+  color: var(--color-gold);
+}
+
+html.light .results-card__participant--winner {
+  background-color: rgba(181, 138, 80, 0.12);
+  border-color: rgba(181, 138, 80, 0.3);
+}
+
+/* ═══════════════════════════════════════
    Reduced motion
    ═══════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {

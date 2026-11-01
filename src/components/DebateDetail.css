@@ -852,6 +852,131 @@
 }
 
 /* ═══════════════════════════════════════
+   Light Mode Overrides
+   ═══════════════════════════════════════ */
+html.light .debate-detail__chapter {
+  background-color: #2A1F1A;
+}
+
+html.light .debate-detail__chapter::before {
+  display: none;
+}
+
+html.light .debate-detail__chapter::after {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(121, 45, 53, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 20% 80%, rgba(181, 138, 80, 0.04) 0%, transparent 50%);
+}
+
+html.light .debate-detail__back {
+  color: var(--color-gold);
+}
+
+html.light .debate-detail__chapter-label {
+  color: var(--color-gold);
+}
+
+html.light .debate-detail__chapter-value {
+  color: var(--color-gold);
+}
+
+html.light .debate-detail__chapter-topic {
+  color: #F7F1E5;
+}
+
+html.light .debate-detail__chapter-competition {
+  color: var(--color-sand);
+}
+
+html.light .debate-detail__chapter-separator {
+  color: var(--color-gold);
+}
+
+html.light .debate-detail__chapter-campus {
+  color: var(--color-sand);
+}
+
+html.light .debate-detail__participants-section {
+  background-color: var(--color-ivory-pure);
+}
+
+html.light .debate-detail__participants-section::before {
+  display: none;
+}
+
+html.light .debate-detail__participant-label {
+  color: var(--color-gold);
+}
+
+html.light .debate-detail__participant-position {
+  color: var(--color-gold);
+}
+
+html.light .debate-detail__participant-name {
+  color: var(--color-espresso);
+}
+
+html.light .debate-detail__participant-class {
+  color: var(--color-espresso-light);
+}
+
+html.light .debate-detail__participant-semester {
+  color: var(--color-sand-dark);
+}
+
+html.light .debate-detail__vs-symbol {
+  color: var(--color-espresso-light);
+}
+
+html.light .debate-detail__divider-line {
+  background-color: var(--color-sand-light);
+}
+
+html.light .debate-detail__divider-diamond {
+  background-color: var(--color-gold);
+}
+
+html.light .debate-detail__verdict-label {
+  color: var(--color-ivory);
+}
+
+html.light .debate-detail__verdict-rule {
+  background-color: rgba(213, 199, 175, 0.3);
+}
+
+html.light .debate-detail__verdict-heading {
+  color: var(--color-ivory);
+}
+
+html.light .debate-detail__verdict-winner-name {
+  color: var(--color-gold);
+}
+
+html.light .debate-detail__verdict-winner-position {
+  color: var(--color-ivory);
+}
+
+html.light .debate-detail__photo-heading {
+  color: var(--color-espresso);
+}
+
+html.light .debate-detail__nav {
+  background-color: #2A1F1A;
+}
+
+html.light .debate-detail__nav-back {
+  color: var(--color-gold);
+}
+
+html.light .debate-detail__nav-link {
+  color: var(--color-sand);
+}
+
+html.light .debate-detail__nav-link-label {
+  color: var(--color-sand);
+}
+
+/* ═══════════════════════════════════════
    Reduced motion
    ═══════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {

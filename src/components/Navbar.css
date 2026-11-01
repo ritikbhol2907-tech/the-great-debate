@@ -80,6 +80,11 @@
   letter-spacing: 0.03em;
   color: var(--color-ivory);
   white-space: nowrap;
+  transition: color var(--duration-normal) var(--ease-out);
+}
+
+html.light .navbar__brand-name {
+  color: var(--color-espresso);
 }
 
 .navbar__brand-year {
@@ -108,6 +113,19 @@
   transition: color var(--duration-fast) var(--ease-out);
   position: relative;
   padding-bottom: 3px;
+}
+
+html.light .navbar__link {
+  color: var(--color-espresso-light);
+  opacity: 0.7;
+}
+
+html.light .navbar__link:hover {
+  color: var(--color-gold);
+}
+
+html.light .navbar__logo {
+  filter: saturate(0.8) brightness(0.95);
 }
 
 .navbar__link::after {
@@ -167,8 +185,13 @@
   background-color: var(--color-ivory);
   transition: transform var(--duration-normal) var(--ease-out),
               opacity var(--duration-fast) var(--ease-out),
-              width var(--duration-fast) var(--ease-out);
+              width var(--duration-fast) var(--ease-out),
+              background-color var(--duration-normal) var(--ease-out);
   transform-origin: center;
+}
+
+html.light .navbar__hamburger-line {
+  background-color: var(--color-espresso);
 }
 
 .navbar--open .navbar__hamburger-line:nth-child(1) {
@@ -193,6 +216,10 @@
   z-index: 999;
   opacity: 0;
   transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+html.light .navbar__mobile-overlay {
+  background: rgba(247, 241, 229, 0.97);
 }
 
 .navbar__mobile-overlay--active {
@@ -228,6 +255,10 @@
   border-radius: 2px;
 }
 
+html.light .navbar__mobile-link {
+  color: var(--color-espresso);
+}
+
 .navbar__mobile-link:hover {
   color: var(--color-gold);
   transform: scale(1.03);
@@ -249,6 +280,11 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(181, 138, 80, 0.12);
+}
+
+html.light .navbar--scrolled {
+  background: rgba(247, 241, 229, 0.92);
+  border-bottom-color: rgba(181, 138, 80, 0.2);
 }
 
 .navbar--scrolled .navbar__brand-name {

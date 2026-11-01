@@ -1,0 +1,91 @@
+/* ═══════════════════════════════════════
+   Custom Cursor — Gold Dot + Trailing Ring
+   ═══════════════════════════════════════ */
+
+/* Hide default cursor globally (non-touch only) */
+html:not(.touch-device) body {
+  cursor: none;
+}
+
+html:not(.touch-device) a,
+html:not(.touch-device) button,
+html:not(.touch-device) [role="button"],
+html:not(.touch-device) input,
+html:not(.touch-device) textarea,
+html:not(.touch-device) .results-card,
+html:not(.touch-device) .navbar__link {
+  cursor: none;
+}
+
+/* Dot — follows mouse tightly */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: background-color 0.2s ease,
+              box-shadow 0.2s ease;
+  mix-blend-mode: difference;
+}
+
+/* Ring — lags behind, scales on hover */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform var(--duration-normal) cubic-bezier(0.22, 1, 0.36, 1),
+              border-color var(--duration-fast) ease;
+  --ring-scale: 1;
+  --ring-opacity: 0.3;
+  opacity: var(--ring-opacity);
+  transform-origin: center;
+}
+
+/* When hovering interactive elements */
+html:not(.touch-device) .cursor-dot.interactive {
+  background-color: var(--color-gold);
+  box-shadow: 0 0 8px rgba(181, 138, 80, 0.6);
+  width: 8px;
+  height: 8px;
+}
+
+html:not(.touch-device).light .cursor-dot {
+  background-color: var(--color-gold);
+  mix-blend-mode: normal;
+}
+
+html:not(.touch-device).light .cursor-dot.interactive {
+  background-color: var(--color-burgundy);
+  box-shadow: 0 0 8px rgba(181, 138, 80, 0.6);
+}
+
+html:not(.touch-device) .cursor-ring.interactive {
+  --ring-scale: 2.2;
+  --ring-opacity: 0.5;
+  border-color: var(--color-ivory);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+
+  html:not(.touch-device) body {
+    cursor: auto;
+  }
+}

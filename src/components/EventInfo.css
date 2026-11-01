@@ -242,7 +242,59 @@
   font-weight: 600;
 }
 
-/* ── Responsive — Tablet (768px) ── */
+/* ═══════════════════════════════════════
+   Light Mode Overrides
+   ═══════════════════════════════════════ */
+html.light .event-section {
+  background-color: var(--color-ivory-pure);
+}
+
+html.light .event-section__label-line {
+  background-color: var(--color-gold);
+}
+
+html.light .event-section__label-text {
+  color: var(--color-gold);
+}
+
+html.light .event-section__title {
+  color: var(--color-espresso);
+}
+
+html.light .event-section__gold-line {
+  background-color: var(--color-gold-muted);
+}
+
+html.light .event-section__diamond {
+  background-color: var(--color-gold);
+}
+
+html.light .event-section__description-text {
+  color: var(--color-espresso-light);
+}
+
+html.light .event-section__stat-number {
+  color: var(--color-burgundy);
+}
+
+html.light .event-section__stat-label {
+  color: var(--color-sand-dark);
+}
+
+html.light .event-section__stat-divider {
+  background-color: var(--color-sand-light);
+}
+
+html.light .event-section__date-badge {
+  border-color: var(--color-gold-muted);
+}
+
+html.light .event-section__date-text {
+  color: var(--color-gold);
+}
+
+/* ═══════════════════════════════════════
+   Responsive — Tablet (768px) ── */
 @media (max-width: 900px) {
   .event-section__inner {
     flex-direction: column;

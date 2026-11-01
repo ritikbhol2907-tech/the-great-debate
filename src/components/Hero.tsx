@@ -1,4 +1,5 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
+import { useTextReveal } from '../hooks/useTextReveal';
 import './Hero.css';
 
 interface HeroProps {
@@ -23,11 +24,16 @@ export function Hero({ onScrollChange }: HeroProps) {
   const animFrameRef = useRef<number>(0);
   const mouseRef = useRef({ x: 0, y: 0 });
   const glowRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef(0);
+
+  // Text reveal for title
+  const titleReveal = useTextReveal({ totalChars: 12, staggerMs: 60, startDelayMs: 1200 });
 
   const handleScroll = useCallback(() => {
     if (heroRef.current) {
       const scrolled = window.scrollY > 60;
       onScrollChange(scrolled);
+      scrollRef.current = window.scrollY;
     }
   }, [onScrollChange]);
 
@@ -139,6 +145,33 @@ export function Hero({ onScrollChange }: HeroProps) {
     };
   }, [handleScroll]);
 
+  // Parallax effect on scroll
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          // Parallax on orb wrappers (doesn't conflict with float animation on inner orb)
+          const wrappers = document.querySelectorAll('.hero__orb-wrapper');
+          wrappers.forEach((wrapper, i) => {
+            const speed = 0.05 + i * 0.06;
+            (wrapper as HTMLElement).style.transform = `translateY(${scrollY * speed}px)`;
+          });
+          // Subtle parallax on the hero image
+          const heroImage = document.querySelector('.hero__image');
+          if (heroImage) {
+            (heroImage as HTMLElement).style.transform = `translateY(${scrollY * 0.12}px) scale(1.05)`;
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   // Mouse tracking for glow effect
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
     const rect = heroRef.current?.getBoundingClientRect();
@@ -180,9 +213,15 @@ export function Hero({ onScrollChange }: HeroProps) {
         <div className="hero__gradient-bg"></div>
 
         {/* Breathing ambient orbs */}
-        <div className="hero__orb hero__orb--burgundy"></div>
-        <div className="hero__orb hero__orb--gold"></div>
-        <div className="hero__orb hero__orb--accent"></div>
+        <div className="hero__orb-wrapper hero__orb-wrapper--1">
+          <div className="hero__orb hero__orb--burgundy"></div>
+        </div>
+        <div className="hero__orb-wrapper hero__orb-wrapper--2">
+          <div className="hero__orb hero__orb--gold"></div>
+        </div>
+        <div className="hero__orb-wrapper hero__orb-wrapper--3">
+          <div className="hero__orb hero__orb--accent"></div>
+        </div>
 
         {/* Mouse-following glow */}
         <div
@@ -237,7 +276,36 @@ export function Hero({ onScrollChange }: HeroProps) {
 
           {/* Main title */}
           <h1 className={`hero__title ${visible ? 'animate-fade-in-up delay-3' : ''}`}>
-            <span className="hero__title-line hero__title-line--first">The Great</span> <span className="hero__title-line hero__title-line--second">Debate</span>
+            <span className="hero__title-line hero__title-line--first">
+              {titleReveal.revealedCount > 0 ? (
+                'The Great'.split('').map((char, i) => (
+                  <span
+                    key={`first-${i}`}
+                    className="hero__title-char"
+                    style={{ opacity: i < titleReveal.revealedCount ? 1 : 0 }}
+                  >
+                    {char === ' ' ? '\u00A0' : char}
+                  </span>
+                ))
+              ) : (
+                'The Great'
+              )}
+            </span>
+            <span className="hero__title-line hero__title-line--second">
+              {titleReveal.revealedCount > 5 ? (
+                'Debate'.split('').map((char, i) => (
+                  <span
+                    key={`second-${i}`}
+                    className="hero__title-char"
+                    style={{ opacity: (i + 6) <= titleReveal.revealedCount ? 1 : 0 }}
+                  >
+                    {char === ' ' ? '\u00A0' : char}
+                  </span>
+                ))
+              ) : (
+                'Debate'
+              )}
+            </span>
           </h1>
 
           {/* Subtitle / Year */}

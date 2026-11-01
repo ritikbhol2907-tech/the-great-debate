@@ -1,4 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { EventInfo } from './components/EventInfo';
@@ -6,12 +8,22 @@ import { Results } from './components/Results';
 import { DebateDetail } from './components/DebateDetail';
 import { About } from './components/About';
 import { Footer } from './components/Footer';
+import { ThemeToggle } from './components/ThemeToggle';
 import './App.css';
 
 function App() {
+  useTheme(); // Ensure theme context is active
   const [isScrolled, setIsScrolled] = useState(false);
   const [view, setView] = useState<'main' | 'detail'>('main');
   const [debateId, setDebateId] = useState<string>('');
+
+  // Detect touch device
+  useEffect(() => {
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    if (isTouch) {
+      document.documentElement.classList.add('touch-device');
+    }
+  }, []);
 
   const handleScrollChange = useCallback((scrolled: boolean) => {
     setIsScrolled(scrolled);
@@ -76,6 +88,7 @@ function App() {
         <Navbar isScrolled={false} />
         <DebateDetail id={debateId} />
         <Footer />
+        <ThemeToggle />
       </div>
     );
   }
@@ -83,6 +96,7 @@ function App() {
   // Main page
   return (
     <div className="app">
+      <CustomCursor />
       <Navbar isScrolled={isScrolled} />
       <main className="app__main">
         <Hero onScrollChange={handleScrollChange} />
@@ -91,8 +105,18 @@ function App() {
         <About />
       </main>
       <Footer />
+      <ThemeToggle />
     </div>
   );
 }
 
-export default App;
+// Root wrapper to provide theme context
+function AppWrapper() {
+  return (
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
+  );
+}
+
+export default AppWrapper;

@@ -40,6 +40,38 @@
   overflow: hidden;
 }
 
+html.light .footer {
+  background-color: var(--color-ivory-pure);
+}
+
+html.light .footer__event-name {
+  color: var(--color-espresso);
+}
+
+html.light .footer__organizer {
+  color: var(--color-espresso-light);
+}
+
+html.light .footer__bottom-line {
+  border-top-color: rgba(181, 138, 80, 0.15);
+}
+
+html.light .footer__copyright {
+  color: var(--color-espresso-light);
+}
+
+html.light .footer__footer-logo {
+  filter: saturate(0.8);
+}
+
+html.light .footer__gold-bar {
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+html.light .footer__logo-diamond {
+  background-color: var(--color-gold-muted);
+}
+
 .footer__gold-bar::after {
   content: '';
   position: absolute;
@@ -159,4 +191,8 @@
   .footer::before {
     animation: none;
   }
+}
+
+html.light .footer::before {
+  display: none;
 }
