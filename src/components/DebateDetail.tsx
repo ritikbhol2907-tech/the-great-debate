@@ -31,6 +31,8 @@ export function DebateDetail({ id }: DebateDetailProps) {
     transform: active ? `perspective(800px) rotateX(${tiltState.x}deg) rotateY(${tiltState.y}deg) scale3d(1.01, 1.01, 1.01)` : 'none',
     transition: active ? 'transform 0.15s ease-out' : 'transform 0.5s var(--ease-out-expo)',
   });
+
+  if (!debate) {
     return (
       <section className="debate-detail">
         <div className="debate-detail__inner">
