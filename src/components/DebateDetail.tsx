@@ -232,7 +232,6 @@ export function DebateDetail({ id }: DebateDetailProps) {
                 <span className="debate-detail__group-photo-text">Event photograph forthcoming</span>
               </div>
             )}
-          </div>
         </div>
       </div>
 
