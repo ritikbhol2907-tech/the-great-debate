@@ -5,9 +5,24 @@ interface HeroProps {
   onScrollChange: (isScrolled: boolean) => void;
 }
 
+interface Particle {
+  x: number;
+  y: number;
+  size: number;
+  speedX: number;
+  speedY: number;
+  opacity: number;
+  opacityDir: number;
+}
+
 export function Hero({ onScrollChange }: HeroProps) {
   const [visible, setVisible] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const particlesRef = useRef<Particle[]>([]);
+  const animFrameRef = useRef<number>(0);
+  const mouseRef = useRef({ x: 0, y: 0 });
+  const glowRef = useRef<HTMLDivElement>(null);
 
   const handleScroll = useCallback(() => {
     if (heroRef.current) {
@@ -16,8 +31,106 @@ export function Hero({ onScrollChange }: HeroProps) {
     }
   }, [onScrollChange]);
 
+  // Initialize particles
+  const initParticles = useCallback((width: number, height: number) => {
+    const count = Math.min(Math.floor((width * height) / 12000), 60);
+    const particles: Particle[] = [];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 2 + 0.5,
+        speedX: (Math.random() - 0.5) * 0.3,
+        speedY: (Math.random() - 0.5) * 0.3 - 0.1,
+        opacity: Math.random() * 0.5 + 0.1,
+        opacityDir: Math.random() > 0.5 ? 1 : -1,
+      });
+    }
+    return particles;
+  }, []);
+
+  // Particle animation loop
+  const animateParticles = useCallback((_time: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const width = canvas.width;
+    const height = canvas.height;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const particles = particlesRef.current;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+
+      // Drift
+      p.x += p.speedX;
+      p.y += p.speedY;
+
+      // Wrap around
+      if (p.x < -10) p.x = width + 10;
+      if (p.x > width + 10) p.x = -10;
+      if (p.y < -10) p.y = height + 10;
+      if (p.y > height + 10) p.y = -10;
+
+      // Twinkle
+      p.opacity += p.opacityDir * 0.003;
+      if (p.opacity > 0.6) p.opacityDir = -1;
+      if (p.opacity < 0.05) p.opacityDir = 1;
+
+      // Glow
+      const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 4);
+      gradient.addColorStop(0, `rgba(181, 138, 80, ${p.opacity * 0.6})`);
+      gradient.addColorStop(0.5, `rgba(181, 138, 80, ${p.opacity * 0.2})`);
+      gradient.addColorStop(1, 'rgba(181, 138, 80, 0)');
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 4, 0, Math.PI * 2);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+
+      // Core dot
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 0.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(213, 199, 175, ${p.opacity})`;
+      ctx.fill();
+    }
+
+    animFrameRef.current = requestAnimationFrame(animateParticles);
+  }, []);
+
+  // Resize observer
   useEffect(() => {
-    // Initial reveal
+    const resize = () => {
+      const canvas = canvasRef.current;
+      const hero = heroRef.current;
+      if (!canvas || !hero) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = hero.clientWidth * dpr;
+      canvas.height = hero.clientHeight * dpr;
+      canvas.style.width = `${hero.clientWidth}px`;
+      canvas.style.height = `${hero.clientHeight}px`;
+      const ctx = canvas.getContext('2d');
+      if (ctx) ctx.scale(dpr, dpr);
+      particlesRef.current = initParticles(hero.clientWidth, hero.clientHeight);
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
+  }, [initParticles]);
+
+  // Start particle animation
+  useEffect(() => {
+    animFrameRef.current = requestAnimationFrame(animateParticles);
+    return () => cancelAnimationFrame(animFrameRef.current);
+  }, [animateParticles]);
+
+  // Initial reveal
+  useEffect(() => {
     const timer = setTimeout(() => setVisible(true), 300);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
@@ -26,15 +139,87 @@ export function Hero({ onScrollChange }: HeroProps) {
     };
   }, [handleScroll]);
 
+  // Mouse tracking for glow effect
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
+    const rect = heroRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    mouseRef.current = {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    };
+  }, []);
+
+  // Debate topics for ticker
+  const debateTopics = [
+    'Should the truth always be told, even when it causes harm?',
+    'Is democracy always the best form of government?',
+    'Feminism',
+    'Should public safety outweigh individual privacy?',
+    'Is makeup really the way of confidence?',
+  ];
+
   return (
-    <section id="home" ref={heroRef} className="hero">
+    <section
+      id="home"
+      ref={heroRef}
+      className="hero"
+      onMouseMove={handleMouseMove}
+    >
       <div className="hero__spacer"></div>
+
       {/* Cinematic background */}
       <div className="hero__background">
+        {/* Hero photography — dark debate scene */}
+        <img
+          src="/images/podium-bg.jpg"
+          alt="Debate podium at the Great Debate 2026"
+          className={`hero__image ${visible ? 'hero__image--visible' : ''}`}
+          loading="eager"
+          decoding="async"
+        />
         <div className="hero__gradient-bg"></div>
+
+        {/* Breathing ambient orbs */}
+        <div className="hero__orb hero__orb--burgundy"></div>
+        <div className="hero__orb hero__orb--gold"></div>
+        <div className="hero__orb hero__orb--accent"></div>
+
+        {/* Mouse-following glow */}
+        <div
+          ref={glowRef}
+          className="hero__mouse-glow"
+          style={{
+            left: `${mouseRef.current.x}px`,
+            top: `${mouseRef.current.y}px`,
+          }}
+        ></div>
+
         <div className={`hero__overlay ${visible ? 'hero__overlay--visible' : ''}`}></div>
-        {/* Film grain overlay */}
+
+        {/* Floating particles */}
+        <canvas ref={canvasRef} className="hero__particles"></canvas>
+
+        {/* Film grain */}
         <div className="hero__grain"></div>
+
+        {/* Ticker bar */}
+        <div className="hero__ticker">
+          <div className="hero__ticker-track">
+            {debateTopics.map((topic, i) => (
+              <span key={i} className="hero__ticker-item">
+                <span>Debate {String(i + 1).padStart(2, '0')}</span>
+                <span>{topic}</span>
+              </span>
+            )).concat(
+              debateTopics.map((topic, i) => (
+                <span key={`dup-${i}`} className="hero__ticker-item">
+                  <span>Debate {String(i + 1).padStart(2, '0')}</span>
+                  <span>{topic}</span>
+                </span>
+              ))
+            )}
+          </div>
+        </div>
       </div>
 
       {/* Content */}
@@ -81,11 +266,28 @@ export function Hero({ onScrollChange }: HeroProps) {
             </span>
           </div>
 
-          {/* Photography preparation slot — reserve space for event photograph */}
+          {/* Event photography gallery */}
           <div className={`hero__photo-prep ${visible ? 'animate-fade-in-up delay-6' : ''}`}>
-            <span className="hero__photo-prep-text text-small text-sand">
-              Event photography forthcoming
-            </span>
+            <div className="hero__photo-strip">
+              <img
+                src="/images/debate-bg.jpg"
+                alt="Debate session at The Great Debate 2026"
+                className="hero__photo-strip-item"
+                loading="lazy"
+              />
+              <img
+                src="/images/auditorium-bg.jpg"
+                alt="Auditorium stage at The Great Debate 2026"
+                className="hero__photo-strip-item"
+                loading="lazy"
+              />
+              <img
+                src="/images/event-crowd.jpg"
+                alt="Audience at The Great Debate 2026"
+                className="hero__photo-strip-item"
+                loading="lazy"
+              />
+            </div>
           </div>
 
           {/* Spacer — pushes content up so scroll indicator sits at bottom */}

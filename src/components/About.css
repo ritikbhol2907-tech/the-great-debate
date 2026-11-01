@@ -40,6 +40,13 @@
   height: 80px;
   background: linear-gradient(to bottom, var(--color-burgundy), var(--color-gold));
   border-radius: 2px;
+  animation: stripeGrow 3s ease-out both;
+  animation-delay: 0.3s;
+}
+
+@keyframes stripeGrow {
+  from { height: 0; }
+  to { height: 80px; }
 }
 
 /* ── Content ── */
@@ -48,6 +55,53 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
+}
+
+/* ── About image ── */
+.about-section__image {
+  width: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity var(--duration-linger) var(--ease-out),
+              transform var(--duration-linger) var(--ease-out-expo);
+}
+
+.about-section__image.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.about-section__img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.6) brightness(0.9) contrast(1.05);
+  transition: filter var(--duration-normal) var(--ease-out);
+}
+
+.about-section__img--loaded {
+  filter: saturate(0.6) brightness(0.9) contrast(1.05);
+}
+
+.about-section__image:hover .about-section__img {
+  filter: saturate(0.8) brightness(0.95) contrast(1.05);
+}
+
+/* Subtle vignette overlay on the image */
+.about-section__image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    rgba(121, 45, 53, 0.1) 0%,
+    transparent 50%,
+    rgba(181, 138, 80, 0.08) 100%
+  );
+  pointer-events: none;
 }
 
 .about-section__label-text {
@@ -96,13 +150,39 @@
   flex: 1;
   max-width: 120px;
   height: 1px;
-  background-color: var(--color-sand-light);
+  background: linear-gradient(to right, var(--color-gold-muted), var(--color-sand-light));
+  position: relative;
+  overflow: hidden;
+}
+
+.about-section__accent-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  animation: accentLineGlow 5s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+@keyframes accentLineGlow {
+  0% { left: -100%; }
+  100% { left: 200%; }
 }
 
 /* ── Responsive — Tablet (768px) ── */
 @media (max-width: 768px) {
   .about-section {
     padding: var(--space-5xl) var(--space-lg);
+  }
+}
+
+/* ── Responsive — Tablet ── */
+@media (max-width: 900px) {
+  .about-section__img {
+    height: 150px;
   }
 }
 
@@ -126,6 +206,10 @@
 
   .about-section__accent {
     display: none;
+  }
+
+  .about-section__img {
+    height: 130px;
   }
 
   .about-section__paragraph {

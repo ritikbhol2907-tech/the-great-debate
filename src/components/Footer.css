@@ -36,6 +36,24 @@
   width: 80px;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.footer__gold-bar::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -100%;
+  width: 50%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-subtle), transparent);
+  animation: footerBarGlow 6s ease-in-out infinite;
+}
+
+@keyframes footerBarGlow {
+  0% { left: -50%; }
+  100% { left: 200%; }
 }
 
 /* ── Logos row ── */

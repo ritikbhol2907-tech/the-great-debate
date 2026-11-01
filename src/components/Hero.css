@@ -8,6 +8,7 @@
   justify-content: center;
   overflow: hidden;
   background-color: var(--color-espresso);
+  cursor: default;
 }
 
 /* ── Background ── */
@@ -17,9 +18,27 @@
   z-index: 1;
 }
 
+/* ── Hero photography — base image ── */
+.hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease-out;
+}
+
+.hero__image--visible {
+  opacity: 1;
+}
+
 .hero__gradient-bg {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
     radial-gradient(ellipse 70% 50% at 50% 45%, rgba(121, 45, 53, 0.25) 0%, transparent 65%),
     radial-gradient(ellipse 50% 60% at 25% 75%, rgba(181, 138, 80, 0.08) 0%, transparent 50%),
@@ -31,6 +50,155 @@
       #2a1f1a 75%,
       #151010 100%
     );
+  animation: gradientBreath 15s ease-in-out infinite;
+}
+
+@keyframes gradientBreath {
+  0%, 100% {
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 45%, rgba(121, 45, 53, 0.25) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 60% at 25% 75%, rgba(181, 138, 80, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 40% at 75% 25%, rgba(121, 45, 53, 0.12) 0%, transparent 50%),
+      linear-gradient(180deg,
+        #151010 0%,
+        #251a16 25%,
+        #302522 50%,
+        #2a1f1a 75%,
+        #151010 100%
+      );
+  }
+  50% {
+    background:
+      radial-gradient(ellipse 80% 55% at 45% 50%, rgba(121, 45, 53, 0.3) 0%, transparent 70%),
+      radial-gradient(ellipse 55% 65% at 30% 70%, rgba(181, 138, 80, 0.1) 0%, transparent 55%),
+      radial-gradient(ellipse 45% 45% at 70% 30%, rgba(121, 45, 53, 0.15) 0%, transparent 55%),
+      linear-gradient(180deg,
+        #181212 0%,
+        #2a1f1a 25%,
+        #332825 50%,
+        #2d221e 75%,
+        #181212 100%
+      );
+  }
+}
+
+/* ── Overlay — subtle vignette ── */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(15, 10, 8, 0.4) 100%);
+  opacity: 0;
+  transition: opacity var(--duration-linger) var(--ease-out);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero__overlay--visible {
+  opacity: 1;
+}
+
+/* ── Event photography strip ── */
+.hero__photo-strip {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.hero__photo-strip-item {
+  width: clamp(60px, 12vw, 100px);
+  height: clamp(40px, 8vw, 65px);
+  object-fit: cover;
+  object-position: center;
+  border-radius: 2px;
+  opacity: 0.5;
+  transition: opacity var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out);
+  filter: grayscale(40%) brightness(0.85);
+}
+
+.hero__photo-strip-item:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+  filter: grayscale(0%) brightness(1);
+}
+
+/* ── Ambient breathing orbs ── */
+.hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero__orb--burgundy {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(121, 45, 53, 0.2) 0%, transparent 70%);
+  top: 15%;
+  left: 20%;
+  animation: orbFloat1 18s ease-in-out infinite;
+}
+
+.hero__orb--gold {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(181, 138, 80, 0.15) 0%, transparent 70%);
+  bottom: 20%;
+  right: 15%;
+  animation: orbFloat2 22s ease-in-out infinite;
+}
+
+.hero__orb--accent {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(121, 45, 53, 0.15) 0%, transparent 70%);
+  top: 55%;
+  left: 60%;
+  animation: orbFloat3 20s ease-in-out infinite;
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+  25% { transform: translate(30px, -40px) scale(1.1); opacity: 0.8; }
+  50% { transform: translate(-20px, 20px) scale(0.95); opacity: 0.5; }
+  75% { transform: translate(15px, 35px) scale(1.05); opacity: 0.7; }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+  33% { transform: translate(-40px, -25px) scale(1.08); opacity: 0.7; }
+  66% { transform: translate(25px, 30px) scale(0.92); opacity: 0.4; }
+}
+
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+  20% { transform: translate(-25px, 20px) scale(1.06); opacity: 0.6; }
+  60% { transform: translate(35px, -15px) scale(0.94); opacity: 0.5; }
+}
+
+/* ── Canvas for floating particles ── */
+.hero__particles {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* ── Mouse-following glow ── */
+.hero__mouse-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(181, 138, 80, 0.06) 0%, rgba(121, 45, 53, 0.03) 30%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 4;
+  transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              top 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Film grain */
@@ -41,8 +209,61 @@
   background-size: 256px 256px;
   opacity: 0.4;
   pointer-events: none;
-  z-index: 3;
+  z-index: 7;
   animation: grainShift 8s steps(10) infinite;
+}
+
+/* ── Ticker bar for debate topics ── */
+.hero__ticker {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  overflow: hidden;
+  height: 36px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(48, 37, 34, 0.6) 5%,
+    rgba(48, 37, 34, 0.8) 50%,
+    rgba(48, 37, 34, 0.6) 95%,
+    transparent 100%
+  );
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.hero__ticker-track {
+  display: flex;
+  animation: tickerScroll 45s linear infinite;
+  width: max-content;
+}
+
+.hero__ticker-item {
+  flex-shrink: 0;
+  padding: 0 2.5rem;
+  color: var(--color-sand);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  font-family: var(--font-body);
+  opacity: 0.45;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero__ticker-item::before {
+  content: '◆';
+  font-size: 0.4rem;
+  color: var(--color-gold);
+  opacity: 0.5;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 @keyframes grainShift {
@@ -58,9 +279,7 @@
   90% { transform: translate(-10%, 10%); }
 }
 
-/* ═══════════════════════════════════════
-   Content
-   ═══════════════════════════════════════ */
+/* ── Content ── */
 .hero__content {
   position: relative;
   z-index: 10;
@@ -260,6 +479,26 @@
   padding-top: var(--space-xl);
   opacity: 0;
   transition: opacity var(--duration-slow) var(--ease-out);
+  position: relative;
+}
+
+/* Animated line glow on scroll indicator */
+.hero__scroll-indicator::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 20px;
+  background: linear-gradient(to bottom, transparent, var(--color-gold));
+  animation: scrollGlow 2.5s var(--ease-out) infinite;
+  animation-delay: 0.5s;
+}
+
+@keyframes scrollGlow {
+  0%, 100% { opacity: 0; transform: translateX(-50%) scaleY(0); }
+  50% { opacity: 0.6; transform: translateX(-50%) scaleY(1); }
 }
 
 .hero__scroll-indicator.animate-fade-in {
@@ -313,6 +552,10 @@
    Responsive — Tablet (768px)
    ═══════════════════════════════════════ */
 @media (max-width: 768px) {
+  .hero__photo-strip-item {
+    width: clamp(55px, 14vw, 80px);
+    height: clamp(36px, 9vw, 55px);
+  }
   .hero__content {
     padding: 0 var(--space-lg);
     gap: var(--space-md);
@@ -345,6 +588,14 @@
    Responsive — Mobile (480px)
    ═══════════════════════════════════════ */
 @media (max-width: 480px) {
+  .hero__photo-strip {
+    gap: 4px;
+  }
+
+  .hero__photo-strip-item {
+    width: 50px;
+    height: 35px;
+  }
   .hero__content {
     padding: 0 var(--space-md);
     gap: var(--space-sm);
@@ -417,5 +668,37 @@
 
   .hero__scroll-indicator {
     transition: none;
+  }
+
+  /* Disable ambient orbs */
+  .hero__orb {
+    animation: none;
+    opacity: 0.3;
+  }
+
+  /* Disable ticker */
+  .hero__ticker {
+    display: none;
+  }
+
+  /* Disable particle canvas */
+  .hero__particles {
+    display: none;
+  }
+
+  /* Show hero image without transition */
+  .hero__image {
+    transition: none;
+    opacity: 0.3;
+  }
+
+  /* Disable mouse glow */
+  .hero__mouse-glow {
+    display: none;
+  }
+
+  /* Disable scroll glow */
+  .hero__scroll-indicator::after {
+    animation: none;
   }
 }

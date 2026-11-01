@@ -9,6 +9,20 @@
 .results-section::before {
   content: '';
   position: absolute;
+  inset: 0;
+  background-image: url("/images/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.06;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: sectionImagePulse 10s ease-in-out infinite;
+}
+
+.results-section::after {
+  content: '';
+  position: absolute;
   top: 50%;
   left: 50%;
   width: 700px;
@@ -16,6 +30,43 @@
   transform: translate(-50%, -50%);
   background: radial-gradient(ellipse, rgba(121, 45, 53, 0.12) 0%, transparent 70%);
   pointer-events: none;
+  animation: sectionPulse 8s ease-in-out infinite;
+}
+
+@keyframes sectionImagePulse {
+  0%, 100% { opacity: 0.04; }
+  50% { opacity: 0.08; }
+}
+
+@keyframes sectionPulse {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* Animated background shimmer */
+.results-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(181, 138, 80, 0.015) 45%,
+    rgba(181, 138, 80, 0.025) 50%,
+    rgba(181, 138, 80, 0.015) 55%,
+    transparent 60%,
+    transparent 100%
+  );
+  animation: sectionShimmer 12s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sectionShimmer {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
 }
 
 .results-section__inner {
@@ -150,6 +201,12 @@
   color: var(--color-gold);
   opacity: 0.35;
   line-height: 1;
+  position: relative;
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.results-card:hover .results-card__number-value {
+  opacity: 0.55;
 }
 
 /* ── Topic ── */
@@ -219,6 +276,18 @@
   opacity: 0.3;
   font-style: italic;
   flex-shrink: 0;
+  position: relative;
+  animation: vsPulse 4s ease-in-out infinite;
+}
+
+@keyframes vsPulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.5; }
+}
+
+.results-card:hover .results-card__vs {
+  opacity: 0.7;
+  animation: none;
 }
 
 /* ── Winner ── */
@@ -373,6 +442,10 @@
    ═══════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
   .results-section::before {
+    opacity: 0.06;
+  }
+
+  .results-section::after {
     animation: none;
   }
 

@@ -5,6 +5,21 @@
   overflow: hidden;
 }
 
+/* Subtle background image for EventInfo section */
+.event-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/debate-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity var(--duration-linger) var(--ease-out);
+}
+
 /* Paper texture overlay */
 .event-section::before {
   content: '';
@@ -143,6 +158,29 @@
   font-weight: 600;
   color: var(--color-burgundy);
   line-height: 1;
+  position: relative;
+  display: inline-block;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.event-section__stats.revealed .event-section__stat-number {
+  opacity: 1;
+}
+
+.event-section__stats.revealed .event-section__stat-number::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0 -2px 0;
+  background: radial-gradient(ellipse at center bottom, rgba(121, 45, 53, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: statGlow 3s ease-in-out infinite;
+  animation-delay: var(--glow-delay, 0s);
+}
+
+@keyframes statGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
 }
 
 .event-section__stat-label {
@@ -154,7 +192,21 @@
 .event-section__stat-divider {
   width: 1px;
   height: 40px;
-  background-color: var(--color-sand-light);
+  background: linear-gradient(to bottom, transparent, var(--color-sand-light), transparent);
+  position: relative;
+}
+
+.event-section__stat-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3px;
+  height: 3px;
+  background-color: var(--color-gold);
+  opacity: 0.4;
+  border-radius: 50%;
 }
 
 /* Date badge */
@@ -164,6 +216,24 @@
   padding: var(--space-sm) var(--space-lg);
   border: 1px solid var(--color-gold-muted);
   border-radius: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-section__date-badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(181, 138, 80, 0.08), transparent);
+  animation: dateBadgeShimmer 4s ease-in-out infinite;
+}
+
+@keyframes dateBadgeShimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
 }
 
 .event-section__date-text {
@@ -223,5 +293,6 @@
 @media (prefers-reduced-motion: reduce) {
   .event-section::before {
     animation: none;
+    opacity: 0.03;
   }
 }

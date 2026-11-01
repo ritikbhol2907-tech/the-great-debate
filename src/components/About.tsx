@@ -1,8 +1,10 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useState } from 'react';
 import './About.css';
 
 export function About() {
   const { ref, visible } = useScrollReveal({ threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  const [imgLoaded, setImgLoaded] = useState(false);
 
   return (
     <section id="about" ref={ref} className="about-section">
@@ -13,6 +15,16 @@ export function About() {
         </div>
 
         <div className="about-section__content">
+          {/* About section image */}
+          <div className={`about-section__image ${visible ? 'reveal-scale-in' : ''} ${visible && imgLoaded ? 'revealed' : ''}`}>
+            <img
+              src="/images/academic-bg.jpg"
+              alt="Literature and Public Speaking Division — academic setting"
+              className={`about-section__img ${imgLoaded ? 'about-section__img--loaded' : ''}`}
+              onLoad={() => setImgLoaded(true)}
+              loading="lazy"
+            />
+          </div>
           {/* Label */}
           <div className={`about-section__label ${visible ? 'reveal-fade-in-up-slight' : ''} ${visible ? 'revealed' : ''}`}>
             <span className="about-section__label-text text-uppercase text-small">

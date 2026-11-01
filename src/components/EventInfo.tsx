@@ -1,8 +1,12 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useCounter } from '../hooks/useCounter';
 import './EventInfo.css';
 
 export function EventInfo() {
   const { ref, visible } = useScrollReveal({ threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+  const debatesCounter = useCounter({ end: 5, duration: 1200, delay: 200 });
+  const voicesCounter = useCounter({ end: 10, duration: 1500, delay: 350 });
+  const stageCounter = useCounter({ end: 1, duration: 800, delay: 500 });
 
   return (
     <section id="event" ref={ref} className="event-section">
@@ -55,18 +59,24 @@ export function EventInfo() {
 
           {/* Stats row */}
           <div className={`event-section__stats ${visible ? 'reveal-fade-in-up-slight' : ''} ${visible ? 'revealed' : ''}`}>
-            <div className="event-section__stat">
-              <span className="event-section__stat-number">5</span>
+            <div className="event-section__stat" style={{ '--glow-delay': '0s' } as React.CSSProperties}>
+              <span className="event-section__stat-number" ref={debatesCounter.ref}>
+                {debatesCounter.count}{debatesCounter.suffix}
+              </span>
               <span className="event-section__stat-label text-uppercase text-small">Debates</span>
             </div>
             <div className="event-section__stat-divider"></div>
-            <div className="event-section__stat">
-              <span className="event-section__stat-number">10</span>
+            <div className="event-section__stat" style={{ '--glow-delay': '1s' } as React.CSSProperties}>
+              <span className="event-section__stat-number" ref={voicesCounter.ref}>
+                {voicesCounter.count}{voicesCounter.suffix}
+              </span>
               <span className="event-section__stat-label text-uppercase text-small">Voices</span>
             </div>
             <div className="event-section__stat-divider"></div>
-            <div className="event-section__stat">
-              <span className="event-section__stat-number">1</span>
+            <div className="event-section__stat" style={{ '--glow-delay': '2s' } as React.CSSProperties}>
+              <span className="event-section__stat-number" ref={stageCounter.ref}>
+                {stageCounter.count}{stageCounter.suffix}
+              </span>
               <span className="event-section__stat-label text-uppercase text-small">Stage</span>
             </div>
           </div>

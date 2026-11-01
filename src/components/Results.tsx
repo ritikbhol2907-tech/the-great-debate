@@ -31,11 +31,12 @@ export function Results() {
 
         {/* Results cards — rendered from JSON source */}
         <div className={`results-section__cards ${visible ? 'reveal-fade-in-up' : ''} ${visible ? 'revealed' : ''}`}>
-          {debates.map((debate) => (
+          {debates.map((debate, index) => (
             <a
               key={debate.id}
               href={`#results/${debate.id}`}
               className="results-card"
+              style={{ transitionDelay: `${index * 80}ms` }}
             >
               {/* Debate number */}
               <span className="results-card__number">
