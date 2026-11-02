@@ -7,7 +7,7 @@ const forWins = debatesData.debates.filter(d => d.winner.position === 'FOR').len
 const againstWins = totalDebates - forWins;
 
 export function StatsTicker() {
-  const [stats, setStats] = useState({ forWins: 0, againstWins: 0, total: 0, ratio: 0 });
+  const [stats, setStats] = useState({ forWins: 0, againstWins: 0, total: 0 });
 
   useEffect(() => {
     const duration = 2000;
@@ -20,7 +20,6 @@ export function StatsTicker() {
         forWins: Math.round(eased * forWins),
         againstWins: Math.round(eased * againstWins),
         total: Math.round(eased * totalDebates),
-        ratio: Math.round(eased * 60),
       });
       if (progress < 1) requestAnimationFrame(tick);
     };
@@ -38,17 +37,12 @@ export function StatsTicker() {
         <div className="stats-ticker__divider"></div>
         <div className="stats-ticker__stat stats-ticker__stat--for">
           <span className="stats-ticker__number">{stats.forWins}</span>
-          <span className="stats-ticker__label">For Wins</span>
+          <span className="stats-ticker__label">For</span>
         </div>
         <div className="stats-ticker__divider"></div>
         <div className="stats-ticker__stat stats-ticker__stat--against">
           <span className="stats-ticker__number">{stats.againstWins}</span>
-          <span className="stats-ticker__label">Against Wins</span>
-        </div>
-        <div className="stats-ticker__divider"></div>
-        <div className="stats-ticker__stat stats-ticker__stat--ratio">
-          <span className="stats-ticker__number">{stats.ratio}%</span>
-          <span className="stats-ticker__label">FOR Win Rate</span>
+          <span className="stats-ticker__label">Against</span>
         </div>
       </div>
     </div>

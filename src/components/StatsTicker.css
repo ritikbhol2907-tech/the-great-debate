@@ -1,11 +1,11 @@
 /* ═══════════════════════════════════════════════════════
-   STATS TICKER — Thin animated bar at top of page
+   STATS TICKER — Thin, minimal stat bar
    ═══════════════════════════════════════════════════════ */
 
 .stats-ticker {
   position: relative;
   background-color: var(--color-espresso);
-  border-bottom: 1px solid rgba(181, 138, 80, 0.1);
+  border-bottom: 1px solid rgba(181, 138, 80, 0.08);
   z-index: 10;
   overflow: hidden;
 }
@@ -15,46 +15,44 @@ html.light .stats-ticker {
 }
 
 .stats-ticker__inner {
-  max-width: 900px;
+  max-width: 500px;
   margin: 0 auto;
-  padding: var(--space-sm) var(--space-lg);
+  padding: 8px var(--space-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-lg);
-  flex-wrap: wrap;
+  gap: var(--space-xl);
 }
 
 .stats-ticker__stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 1px;
+  min-width: 60px;
 }
 
 .stats-ticker__number {
   font-family: var(--font-display);
-  font-size: var(--text-xl);
+  font-size: 1.3rem;
   font-weight: 700;
   color: var(--color-gold);
   line-height: 1;
-  min-width: 2ch;
-  text-align: center;
 }
 
 .stats-ticker__label {
   font-family: var(--font-body);
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-sand);
-  opacity: 0.5;
+  opacity: 0.4;
 }
 
 .stats-ticker__divider {
   width: 1px;
-  height: 24px;
-  background: linear-gradient(to bottom, transparent, rgba(181, 138, 80, 0.3), transparent);
+  height: 18px;
+  background: linear-gradient(to bottom, transparent, rgba(181, 138, 80, 0.25), transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

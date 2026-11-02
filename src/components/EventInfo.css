@@ -52,6 +52,9 @@
   border-radius: 2px;
   background: rgba(241, 233, 218, 0.4);
   min-height: 180px;
+  transform-style: preserve-3d;
+  perspective: 600px;
+  transition: transform 0.5s var(--ease-out-expo);
 }
 
 .event-section__division-logo {
@@ -60,6 +63,11 @@
   object-fit: contain;
   opacity: 0.92;
   max-width: 100%;
+  transition: filter 0.3s var(--ease-out);
+}
+
+.event-section__logo-col:hover .event-section__division-logo {
+  filter: brightness(1.05);
 }
 
 /* ── Content Column ── */

@@ -3,8 +3,6 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import './DebateDetail.css';
 import { DebateReplay } from './DebateReplay';
 import { QuoteCard } from './QuoteCard';
-import { GroupPhotoViewer } from './GroupPhotoViewer';
-import { MorphingShapes } from './MorphingShapes';
 import debatesData from '../data/debates.json';
 import photoManifest from '../data/photoManifest.json';
 
@@ -27,10 +25,14 @@ export function DebateDetail({ id }: DebateDetailProps) {
   const { revealed: verdictRevealed, ref: verdictRef } = verdict;
   const { revealed: photoRevealed, ref: photoRef } = photo;
 
-  const tiltStyle = (active: boolean) => ({
-    transform: active ? `perspective(800px) rotateX(${tiltState.x}deg) rotateY(${tiltState.y}deg) scale3d(1.01, 1.01, 1.01)` : 'none',
-    transition: active ? 'transform 0.15s ease-out' : 'transform 0.5s var(--ease-out-expo)',
-  });
+  const tiltStyle = (cardKey: string) => {
+    const state = tiltStates[cardKey];
+    if (!state) return { transform: 'none', transition: 'transform 0.5s var(--ease-out-expo)' };
+    return {
+      transform: state.active ? `perspective(800px) rotateX(${state.x}deg) rotateY(${state.y}deg) scale3d(1.01, 1.01, 1.01)` : 'none',
+      transition: state.active ? 'transform 0.15s ease-out' : 'transform 0.5s var(--ease-out-expo)',
+    };
+  };
 
   if (!debate) {
     return (
@@ -44,6 +46,14 @@ export function DebateDetail({ id }: DebateDetailProps) {
       </section>
     );
   }
+
+  // Scroll to chapter section when debate detail mounts or debateId changes
+  useEffect(() => {
+    const chapterEl = document.querySelector('.debate-detail__chapter');
+    if (chapterEl) {
+      chapterEl.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  }, [id]);
 
   const debateIndex = debatesData.debates.findIndex((d) => d.id === id);
   const prevDebate = debateIndex > 0 ? debatesData.debates[debateIndex - 1] : null;
@@ -71,15 +81,18 @@ export function DebateDetail({ id }: DebateDetailProps) {
     requestAnimationFrame(tick);
   }, [chapterRevealed, chapterNumber]);
 
-  // 3D tilt effect for participant portraits
-  const [tiltState, setTiltState] = useState({ x: 0, y: 0, active: false });
+  // 3D tilt effect per participant card — each card manages its own tilt state
+  const [tiltStates, setTiltStates] = useState<{ [key: string]: { x: number; y: number; active: boolean } }>({});
   const handleTilt = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const key = e.currentTarget.dataset.tiltKey || '';
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTiltState({ x: y * -8, y: x * 8, active: true });
+    setTiltStates(prev => ({ ...prev, [key]: { x: y * -8, y: x * 8, active: true } }));
   }, []);
-  const resetTilt = useCallback(() => setTiltState({ x: 0, y: 0, active: false }), []);
+  const resetTilt = useCallback((key: string) => {
+    setTiltStates(prev => ({ ...prev, [key]: { x: 0, y: 0, active: false } }));
+  }, []);
 
   return (
     <section className="debate-detail">
@@ -119,9 +132,10 @@ export function DebateDetail({ id }: DebateDetailProps) {
           <div className={`debate-detail__participants-grid reveal-fade-in-up ${participantsRevealed ? 'revealed' : ''}`} ref={participantsRef}>
             {/* FOR */}
             <div className={`debate-detail__participant reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''} debate-detail__participant--hover`}
+              data-tilt-key="for"
               onMouseMove={handleTilt}
-              onMouseLeave={resetTilt}
-              style={tiltStyle(tiltState.active)}
+              onMouseLeave={() => resetTilt('for')}
+              style={tiltStyle('for')}
             >
               <span className="debate-detail__participant-label" style={{ transitionDelay: participantsRevealed ? '100ms' : '0ms' }}>For the Motion</span>
               <div className="debate-detail__participant-portrait debate-detail__participant-tilt">
@@ -157,9 +171,10 @@ export function DebateDetail({ id }: DebateDetailProps) {
 
             {/* AGAINST */}
             <div className={`debate-detail__participant reveal-fade-in-up-slight ${participantsRevealed ? 'revealed' : ''} debate-detail__participant--hover`}
+              data-tilt-key="against"
               onMouseMove={handleTilt}
-              onMouseLeave={resetTilt}
-              style={tiltStyle(tiltState.active)}
+              onMouseLeave={() => resetTilt('against')}
+              style={tiltStyle('against')}
             >
               <span className="debate-detail__participant-label" style={{ transitionDelay: participantsRevealed ? '100ms' : '0ms' }}>Against the Motion</span>
               <div className="debate-detail__participant-portrait">
@@ -223,17 +238,24 @@ export function DebateDetail({ id }: DebateDetailProps) {
         <div className="debate-detail__photo-inner" ref={photoRef}>
           <h3 className="debate-detail__photo-heading">Group Photograph</h3>
           {manifest?.groupPhoto ? (
-            <GroupPhotoViewer src={manifest.groupPhoto} alt={`Group photograph of ${debate.participants.for.name} and ${debate.participants.against.name} — "${debate.topic}", The Great Debate ${debatesData.competition.year}`} />
+            <div className="debate-detail__group-photo-slot">
+              <img
+                src={manifest.groupPhoto}
+                alt={`Group photograph of ${debate.participants.for.name} and ${debate.participants.against.name} — "${debate.topic}", The Great Debate ${debatesData.competition.year}`}
+                className={`debate-detail__group-photo-image ${photoRevealed ? 'revealed' : ''}`}
+                loading="lazy"
+              />
+            </div>
           ) : (
             <div className="debate-detail__group-photo-placeholder">
-                <svg className="debate-detail__group-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                  <circle cx="8.5" cy="8.5" r="1.5" />
-                  <polyline points="21 15 16 10 5 21" />
-                </svg>
-                <span className="debate-detail__group-photo-text">Event photograph forthcoming</span>
-              </div>
-            )}
+              <svg className="debate-detail__group-photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span className="debate-detail__group-photo-text">Event photograph forthcoming</span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -281,7 +303,7 @@ export function DebateDetail({ id }: DebateDetailProps) {
           </div>
           <div className="debate-detail__nav-arrows">
             {prevDebate ? (
-              <a href={`#results/${prevDebate.id}`} className="debate-detail__nav-link debate-detail__nav-link--prev debate-detail__nav-link--hover">
+              <a href={`#results/${prevDebate.id}`} className="debate-detail__nav-link debate-detail__nav-link--prev debate-detail__nav-link--hover" data-debate-nav>
                 <span className="debate-detail__nav-link-direction">←</span>
                 <span className="debate-detail__nav-link-label">Debate {prevDebate.id.replace('0', '')}</span>
               </a>
@@ -293,7 +315,7 @@ export function DebateDetail({ id }: DebateDetailProps) {
             )}
 
             {nextDebate ? (
-              <a href={`#results/${nextDebate.id}`} className="debate-detail__nav-link debate-detail__nav-link--next debate-detail__nav-link--hover">
+              <a href={`#results/${nextDebate.id}`} className="debate-detail__nav-link debate-detail__nav-link--next debate-detail__nav-link--hover" data-debate-nav>
                 <span className="debate-detail__nav-link-label">Debate {nextDebate.id.replace('0', '')}</span>
                 <span className="debate-detail__nav-link-direction">→</span>
               </a>

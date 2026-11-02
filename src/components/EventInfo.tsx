@@ -1,8 +1,23 @@
+import { useCallback, useRef, useState } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useCounter } from '../hooks/useCounter';
 import './EventInfo.css';
 
 export function EventInfo() {
+  const logoRef = useRef<HTMLDivElement>(null);
+  const [logoTilt, setLogoTilt] = useState({ x: 0, y: 0, active: false });
+
+  const handleLogoTilt = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setLogoTilt({ x: y * -10, y: x * 10, active: true });
+  }, []);
+
+  const resetLogoTilt = useCallback(() => setLogoTilt({ x: 0, y: 0, active: false }), []);
+
+  const logoStyle = { transform: logoTilt.active ? `perspective(600px) rotateX(${logoTilt.x}deg) rotateY(${logoTilt.y}deg)` : 'none', transition: logoTilt.active ? 'transform 0.1s ease-out' : 'transform 0.5s var(--ease-out-expo)' };
+
   const { ref, visible } = useScrollReveal({ threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
   const debatesCounter = useCounter({ end: 5, duration: 1200, delay: 200 });
   const voicesCounter = useCounter({ end: 10, duration: 1500, delay: 350 });
@@ -12,7 +27,13 @@ export function EventInfo() {
     <section id="event" ref={ref} className="event-section">
       <div className="event-section__inner">
         {/* Left column: LPS Logo */}
-        <div className={`event-section__logo-col ${visible ? 'reveal-slide-right' : ''} ${visible ? 'revealed' : ''}`}>
+        <div
+          className={`event-section__logo-col ${visible ? 'reveal-slide-right' : ''} ${visible ? 'revealed' : ''}`}
+          ref={logoRef}
+          onMouseMove={handleLogoTilt}
+          onMouseLeave={resetLogoTilt}
+          style={logoStyle}
+        >
           <img
             src="/Literature_and_public_speaking_division_logo.png"
             alt="Literature and Public Speaking Division"
