@@ -7,7 +7,7 @@ interface EasterEggOptions {
 // Secret: Type "debate" on the keyboard to unlock hidden trivia
 export function useEasterEgg({ onComplete }: EasterEggOptions) {
   const bufferRef = useRef('');
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const handleKey = useCallback((e: KeyboardEvent) => {
     // Only track printable characters

@@ -18,7 +18,6 @@ export function DebateTimeline() {
     const el = scrollRef.current;
     if (!el) return;
     const handleScroll = () => {
-      const center = el.scrollLeft + el.clientWidth / 2;
       const cards = el.querySelectorAll('.timeline__card');
       let closest = 0;
       let closestDist = Infinity;
